@@ -148,6 +148,36 @@ use App\Core\Csrf;
                             </div>
                         </div>
                     </div>
+
+                    <?php
+                        $memberGapVal = isset($member['imageTextGap']) && $member['imageTextGap'] !== null && $member['imageTextGap'] !== '' ? (int)$member['imageTextGap'] : '';
+                        $memberHeightVal = isset($member['imageMaxHeight']) && $member['imageMaxHeight'] !== null && $member['imageMaxHeight'] !== '' ? (int)$member['imageMaxHeight'] : '';
+                    ?>
+                    <div class="card border mb-4 shadow-sm">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h6 class="fw-bold mb-0"><i class="fa-solid fa-arrows-up-down me-2 text-primary"></i>Card Layout Override</h6>
+                                <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none" onclick="document.getElementById('imageTextGap').value='';document.getElementById('imageTextGapRange').value=35;document.getElementById('imageMaxHeight').value='';document.getElementById('imageMaxHeightRange').value=250;">Use Global</button>
+                            </div>
+                            <p class="text-muted small mb-3">Leave blank to inherit the global setting from About Page Settings.</p>
+
+                            <div class="mb-3">
+                                <label for="imageTextGap" class="form-label small fw-semibold">Image-to-Text Gap (px)</label>
+                                <div class="d-flex align-items-center gap-2">
+                                    <input type="range" class="form-range flex-grow-1" id="imageTextGapRange" min="0" max="120" value="<?= $memberGapVal !== '' ? $memberGapVal : 35 ?>" oninput="document.getElementById('imageTextGap').value = this.value">
+                                    <input type="number" class="form-control form-control-sm" style="width: 75px;" id="imageTextGap" name="imageTextGap" min="0" max="120" value="<?= htmlspecialchars((string)$memberGapVal) ?>" placeholder="Auto" oninput="if(this.value !== '') document.getElementById('imageTextGapRange').value = this.value">
+                                </div>
+                            </div>
+
+                            <div class="mb-0">
+                                <label for="imageMaxHeight" class="form-label small fw-semibold">Image Max Height (px)</label>
+                                <div class="d-flex align-items-center gap-2">
+                                    <input type="range" class="form-range flex-grow-1" id="imageMaxHeightRange" min="150" max="350" value="<?= $memberHeightVal !== '' ? $memberHeightVal : 250 ?>" oninput="document.getElementById('imageMaxHeight').value = this.value">
+                                    <input type="number" class="form-control form-control-sm" style="width: 75px;" id="imageMaxHeight" name="imageMaxHeight" min="150" max="350" value="<?= htmlspecialchars((string)$memberHeightVal) ?>" placeholder="Auto" oninput="if(this.value !== '') document.getElementById('imageMaxHeightRange').value = this.value">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                     
                     <div class="card border mb-3 shadow-sm">
                         <div class="card-body">

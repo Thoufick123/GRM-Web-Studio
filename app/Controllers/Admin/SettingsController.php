@@ -367,6 +367,8 @@ class SettingsController extends AdminController
             'story' => $input['story'] ?? '',
             'mission' => $input['mission'] ?? '',
             'vision' => $input['vision'] ?? '',
+            'team_image_text_gap' => max(0, min(120, (int)($input['team_image_text_gap'] ?? 35))),
+            'team_image_max_height' => max(150, min(350, (int)($input['team_image_max_height'] ?? 250))),
             'values' => [],
             'whyChooseUs' => [],
             'image' => $existing['about']['image'] ?? ['url' => '', 'publicId' => ''],

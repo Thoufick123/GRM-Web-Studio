@@ -104,6 +104,55 @@ use App\Core\Csrf;
                             <?php endif; ?>
                         </div>
                     </div>
+
+                    <!-- Creative Team Card Layout Settings -->
+                    <?php
+                        $teamGap = (int)($about['team_image_text_gap'] ?? 35);
+                        $teamImgHeight = (int)($about['team_image_max_height'] ?? 250);
+                    ?>
+                    <div class="card border mt-3">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <label class="form-label fw-bold mb-0"><i class="fa-solid fa-users-viewfinder text-primary me-2"></i>Creative Team Card Layout (Global)</label>
+                                    <small class="text-muted d-block">Adjust the spacing between the team member image and name, plus max image height. Individual members can override these in Team Edit.</small>
+                                </div>
+                                <button type="button" class="btn btn-sm btn-outline-secondary" id="resetTeamLayoutBtn">
+                                    <i class="fa-solid fa-rotate-left me-1"></i> Reset Defaults
+                                </button>
+                            </div>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="team_image_text_gap" class="form-label small fw-semibold">Image-to-Text Gap (px)</label>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <input type="range" class="form-range flex-grow-1" id="team_image_text_gap_range" min="0" max="120" value="<?= $teamGap ?>" oninput="document.getElementById('team_image_text_gap').value = this.value">
+                                        <div class="input-group" style="width: 110px;">
+                                            <input type="number" class="form-control form-control-sm" id="team_image_text_gap" name="team_image_text_gap" min="0" max="120" value="<?= $teamGap ?>" oninput="document.getElementById('team_image_text_gap_range').value = this.value || 0">
+                                            <span class="input-group-text input-group-text-sm">px</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="team_image_max_height" class="form-label small fw-semibold">Image Max Height (px)</label>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <input type="range" class="form-range flex-grow-1" id="team_image_max_height_range" min="150" max="350" value="<?= $teamImgHeight ?>" oninput="document.getElementById('team_image_max_height').value = this.value">
+                                        <div class="input-group" style="width: 110px;">
+                                            <input type="number" class="form-control form-control-sm" id="team_image_max_height" name="team_image_max_height" min="150" max="350" value="<?= $teamImgHeight ?>" oninput="document.getElementById('team_image_max_height_range').value = this.value || 150">
+                                            <span class="input-group-text input-group-text-sm">px</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <script>
+                    document.getElementById('resetTeamLayoutBtn')?.addEventListener('click', function() {
+                        document.getElementById('team_image_text_gap').value = 35;
+                        document.getElementById('team_image_text_gap_range').value = 35;
+                        document.getElementById('team_image_max_height').value = 250;
+                        document.getElementById('team_image_max_height_range').value = 250;
+                    });
+                    </script>
                 </div>
                 
                 <!-- Core Values Pane -->

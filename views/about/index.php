@@ -563,11 +563,15 @@ $hasRightColumn = ($eyebrowActive || $titleActive || $descActive || $quoteActive
             <?php 
                 $displayTeam = $team;
                 $teamCounter = 1; 
+                $globalTeamGap = isset($about['team_image_text_gap']) ? (int)$about['team_image_text_gap'] : 35;
+                $globalTeamImgHeight = isset($about['team_image_max_height']) ? (int)$about['team_image_max_height'] : 250;
             ?>
             <?php foreach ($displayTeam as $member): ?>
                 <?php 
                     $themes = ['theme-purple', 'theme-blue', 'theme-orange'];
                     $theme = $themes[($teamCounter - 1) % 3];
+                    $memberGap = (isset($member['imageTextGap']) && $member['imageTextGap'] !== '' && $member['imageTextGap'] !== null) ? (int)$member['imageTextGap'] : $globalTeamGap;
+                    $memberImgHeight = (isset($member['imageMaxHeight']) && $member['imageMaxHeight'] !== '' && $member['imageMaxHeight'] !== null) ? (int)$member['imageMaxHeight'] : $globalTeamImgHeight;
                 ?>
                 <div class="swiper-slide" style="width: min(350px, 85vw);">
                     <div class="profile-card <?= $theme ?> reveal-scale delay-<?= (($teamCounter - 1) % 4 + 1) * 100 ?>">
@@ -575,7 +579,7 @@ $hasRightColumn = ($eyebrowActive || $titleActive || $descActive || $quoteActive
                             <div class="profile-card-bg"></div>
                             <div class="profile-card-index"><?= sprintf("%02d", $teamCounter++) ?></div>
                             <?php if (!empty($member['photo']['url'])): ?>
-                                <img class="profile-card-img" src="<?= htmlspecialchars($member['photo']['url']) ?>" alt="<?= htmlspecialchars($member['name']) ?>">
+                                <img class="profile-card-img" src="<?= htmlspecialchars($member['photo']['url']) ?>" alt="<?= htmlspecialchars($member['name']) ?>" style="max-height: <?= $memberImgHeight ?>px;">
                             <?php else: ?>
                                 <div class="profile-card-img placeholder-icon">
                                     <i class="fa-solid fa-user"></i>
@@ -583,7 +587,7 @@ $hasRightColumn = ($eyebrowActive || $titleActive || $descActive || $quoteActive
                             <?php endif; ?>
                         </div>
                         
-                        <div class="profile-card-content">
+                        <div class="profile-card-content" style="padding-top: <?= $memberGap ?>px;">
                             <h3 class="profile-name"><?= htmlspecialchars($member['name']) ?></h3>
                             <span class="profile-role"><?= htmlspecialchars($member['role']) ?></span>
                             

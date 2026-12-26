@@ -73,7 +73,9 @@ class TeamController extends AdminController
                 'customs' => [],
             ],
             'status' => $input['status'] ?? 'active',
-            'sortOrder' => (int)($input['sortOrder'] ?? 0)
+            'sortOrder' => (int)($input['sortOrder'] ?? 0),
+            'imageTextGap' => (isset($input['imageTextGap']) && $input['imageTextGap'] !== '') ? max(0, min(120, (int)$input['imageTextGap'])) : null,
+            'imageMaxHeight' => (isset($input['imageMaxHeight']) && $input['imageMaxHeight'] !== '') ? max(150, min(350, (int)$input['imageMaxHeight'])) : null,
         ];
 
         // Process custom icons array
@@ -183,7 +185,9 @@ class TeamController extends AdminController
                 'customs' => [],
             ],
             'status' => $input['status'] ?? 'active',
-            'sortOrder' => (int)($input['sortOrder'] ?? 0)
+            'sortOrder' => (int)($input['sortOrder'] ?? 0),
+            'imageTextGap' => (isset($input['imageTextGap']) && $input['imageTextGap'] !== '') ? max(0, min(120, (int)$input['imageTextGap'])) : null,
+            'imageMaxHeight' => (isset($input['imageMaxHeight']) && $input['imageMaxHeight'] !== '') ? max(150, min(350, (int)$input['imageMaxHeight'])) : null,
         ];
 
         // Process custom icons array
