@@ -140,6 +140,7 @@ function renderEditor() {
         <table class="table table-hover align-middle mb-0">
             <thead class="table-light">
                 <tr>
+                    <th class="text-uppercase text-secondary border-bottom-0" style="font-size: 0.75rem; font-weight: 600; width: 130px;">ORDER</th>
                     <th class="text-uppercase text-secondary border-bottom-0" style="font-size: 0.75rem; font-weight: 600;">PLAN NAME</th>
                     <th class="text-uppercase text-secondary border-bottom-0" style="font-size: 0.75rem; font-weight: 600;">PRICE / PERIOD</th>
                     <th class="text-uppercase text-secondary border-bottom-0" style="font-size: 0.75rem; font-weight: 600; width: 100px;">STATUS</th>
@@ -153,7 +154,7 @@ function renderEditor() {
     let modalsHtml = '';
     
     if (plans.length === 0) {
-        html += `<tr><td colspan="4" class="text-center text-muted py-4">No pricing plans added yet.</td></tr>`;
+        html += `<tr><td colspan="6" class="text-center text-muted py-4">No pricing plans added yet.</td></tr>`;
     }
     
     plans.forEach((plan, index) => {
@@ -171,7 +172,21 @@ function renderEditor() {
         if (/^[0-9]/.test(displayPrice)) displayPrice = '₹' + displayPrice;
         
         html += `
-            <tr>
+            <tr draggable="true" data-index="${index}" class="pricing-plan-row" style="cursor: grab;">
+                <td>
+                    <div class="d-flex align-items-center gap-1">
+                        <span class="text-muted me-1" title="Drag to reorder"><i class="fa-solid fa-grip-vertical"></i></span>
+                        <span class="badge bg-light text-dark border me-1" style="min-width: 24px;">${index + 1}</span>
+                        <div class="btn-group btn-group-sm" role="group">
+                            <button type="button" class="btn btn-outline-secondary py-0 px-1" onclick="movePlan(${index}, -1)" ${index === 0 ? 'disabled' : ''} title="Move Up">
+                                <i class="fa-solid fa-arrow-up" style="font-size: 0.7rem;"></i>
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary py-0 px-1" onclick="movePlan(${index}, 1)" ${index === plans.length - 1 ? 'disabled' : ''} title="Move Down">
+                                <i class="fa-solid fa-arrow-down" style="font-size: 0.7rem;"></i>
+                            </button>
+                        </div>
+                    </div>
+                </td>
                 <td class="fw-medium">
                     <i class="${plan.icon || 'fa-solid fa-star'} me-2 text-primary"></i> ${plan.title || 'Untitled'}
                 </td>
@@ -318,6 +333,53 @@ function renderEditor() {
     `;
     
     container.innerHTML = html;
+    attachPlanDragAndDrop();
+}
+
+let draggedPlanIndex = null;
+
+function attachPlanDragAndDrop() {
+    const rows = document.querySelectorAll('.pricing-plan-row');
+    rows.forEach(row => {
+        row.addEventListener('dragstart', function(e) {
+            draggedPlanIndex = parseInt(this.dataset.index, 10);
+            this.style.opacity = '0.5';
+            e.dataTransfer.effectAllowed = 'move';
+        });
+        row.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+            this.classList.add('table-primary');
+        });
+        row.addEventListener('dragleave', function() {
+            this.classList.remove('table-primary');
+        });
+        row.addEventListener('drop', function(e) {
+            e.preventDefault();
+            this.classList.remove('table-primary');
+            const targetIndex = parseInt(this.dataset.index, 10);
+            if (draggedPlanIndex !== null && draggedPlanIndex !== targetIndex) {
+                const [moved] = plans.splice(draggedPlanIndex, 1);
+                plans.splice(targetIndex, 0, moved);
+                renderEditor();
+                autoSavePricing();
+            }
+        });
+        row.addEventListener('dragend', function() {
+            this.style.opacity = '';
+            draggedPlanIndex = null;
+            document.querySelectorAll('.pricing-plan-row').forEach(r => r.classList.remove('table-primary'));
+        });
+    });
+}
+
+function movePlan(index, direction) {
+    const newIndex = index + direction;
+    if (newIndex < 0 || newIndex >= plans.length) return;
+    const [moved] = plans.splice(index, 1);
+    plans.splice(newIndex, 0, moved);
+    renderEditor();
+    autoSavePricing();
 }
 
 function updatePlan(index, key, value) {
@@ -443,10 +505,19 @@ function autoSavePricing() {
     fetch(form.action, {
         method: 'POST',
         body: formData,
-        headers: { 'X-Requested-With': 'XMLHttpRequest' }
-    }).then(response => {
-        console.log('Pricing auto-saved successfully.');
-    }).catch(err => console.error('Failed to auto-save pricing:', err));
+        headers: {
+            'X-Requested-With': 'XMLHttpRequest',
+            'Accept': 'application/json'
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data && data.csrfToken) {
+            const csrfInput = form.querySelector('input[name="_csrf_token"]');
+            if (csrfInput) csrfInput.value = data.csrfToken;
+        }
+    })
+    .catch(err => console.error('Failed to auto-save pricing:', err));
 }
 
 // Initial Render

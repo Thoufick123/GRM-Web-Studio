@@ -484,6 +484,14 @@ class SettingsController extends AdminController
             }
         }
 
+        if ($request->isAjax()) {
+            Response::json([
+                'success' => true,
+                'message' => 'Pricing settings updated.',
+                'csrfToken' => \App\Core\Csrf::token()
+            ]);
+        }
+
         Response::back('Pricing settings updated.', 'success');
     }
 
