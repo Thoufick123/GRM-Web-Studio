@@ -31,7 +31,11 @@ date_default_timezone_set($timezone);
 if ($_ENV['APP_ENV'] === 'production') {
     ini_set('display_errors', '0');
     ini_set('log_errors', '1');
-    ini_set('error_log', __DIR__ . '/storage/logs/php_errors.log');
+    $logDir = __DIR__ . '/storage/logs';
+    if (!is_dir($logDir)) {
+        @mkdir($logDir, 0755, true);
+    }
+    ini_set('error_log', $logDir . '/php_errors.log');
 } else {
     ini_set('display_errors', '1');
 }

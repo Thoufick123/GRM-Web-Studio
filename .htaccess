@@ -70,8 +70,4 @@ AddDefaultCharset UTF-8
 </IfModule>
 
 # Prevent PHP execution in uploads directory
-<Directory "assets/images/uploads">
-    <FilesMatch "\.php$">
-        Deny from all
-    </FilesMatch>
-</Directory>
+RewriteRule ^assets/images/uploads/.*\.php$ - [F,L]
