@@ -1,0 +1,287 @@
+/* Pages Specific Styles (About, Portfolio, Services, Contact) */
+
+/* Page Header */
+.page-header {
+  padding: calc(var(--space-xl) + 4rem) 0 var(--space-xl);
+  text-align: center;
+  background: linear-gradient(to bottom, rgba(108, 99, 255, 0.05), transparent);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.page-title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  margin-bottom: 1rem;
+}
+
+/* Portfolio Grid */
+.portfolio-filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 3rem;
+}
+
+.filter-btn {
+  padding: 0.6rem 1.4rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-bg-elevated, #ffffff);
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
+  font-weight: 500;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.filter-btn:hover {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+  background-color: var(--color-bg-elevated, #ffffff);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(108, 99, 255, 0.15);
+}
+
+.filter-btn.active {
+  color: #ffffff !important;
+  background: var(--gradient-primary, linear-gradient(135deg, #6C63FF 0%, #3B82F6 100%)) !important;
+  border-color: transparent !important;
+  box-shadow: 0 6px 18px rgba(108, 99, 255, 0.35);
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 2rem;
+}
+
+/* Project Detail */
+.project-hero {
+  margin: var(--space-md) 0 var(--space-lg);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 21/9;
+}
+
+.project-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  padding: 2rem;
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-lg);
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.meta-label {
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.meta-value {
+  color: white;
+  font-weight: 500;
+}
+
+.project-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Contact Form */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4rem;
+}
+
+@media (min-width: 992px) {
+  .contact-layout {
+    grid-template-columns: 1fr 1.5fr;
+  }
+}
+
+.contact-info-card {
+  padding: 3rem;
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  height: 100%;
+}
+
+.contact-form {
+  padding: 3rem;
+  background-color: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .form-full {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Form Validation States */
+.form-control.is-invalid {
+  border-color: var(--color-danger);
+}
+
+.invalid-feedback {
+  display: block;
+  color: var(--color-danger);
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}
+
+.form-message {
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius-lg);
+  margin-bottom: 2rem;
+  display: none;
+  font-weight: 500;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+  animation: slideInDown 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes slideInDown {
+  from { opacity: 0; transform: translateY(-15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.form-message.success {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background-color: #f0fdf4;
+  color: #166534;
+  border-left: 5px solid #22c55e;
+  border-right: 1px solid #dcfce7;
+  border-top: 1px solid #dcfce7;
+  border-bottom: 1px solid #dcfce7;
+}
+
+.form-message.success::before {
+  content: '\f058';
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  font-size: 1.5rem;
+  color: #22c55e;
+}
+
+.form-message.error {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background-color: #fef2f2;
+  color: #991b1b;
+  border-left: 5px solid #ef4444;
+  border-right: 1px solid #fee2e2;
+  border-top: 1px solid #fee2e2;
+  border-bottom: 1px solid #fee2e2;
+}
+
+.form-message.error::before {
+  content: '\f071';
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  font-size: 1.5rem;
+  color: #ef4444;
+}
+
+/* Team Grid */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+.team-card {
+  text-align: center;
+}
+
+.team-photo {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+  margin-bottom: 1rem;
+  background-color: rgba(255,255,255,0.05);
+}
+
+.team-role {
+  color: var(--color-accent);
+  font-size: 0.875rem;
+}
+
+/* Custom SweetAlert for Contact Form */
+.custom-gradient-swal {
+  background: linear-gradient(135deg, #ff758c 0%, #6a82fb 100%) !important;
+  border-radius: 20px !important;
+  color: white !important;
+  padding: 3rem 2rem 2rem 2rem !important;
+  width: 90% !important;
+  max-width: 420px !important;
+}
+
+.custom-gradient-swal .custom-swal-title {
+  color: white !important;
+  font-weight: 700 !important;
+  font-size: 2.2rem !important;
+  margin-top: 1.5rem !important;
+}
+
+.custom-gradient-swal .custom-swal-text {
+  color: rgba(255, 255, 255, 0.95) !important;
+  font-size: 1.1rem !important;
+  margin-top: 0.5rem !important;
+  line-height: 1.5 !important;
+}
+
+.custom-gradient-swal .custom-swal-button {
+  background-color: white !important;
+  color: #ff758c !important;
+  border: none !important;
+  border-radius: 50px !important;
+  padding: 12px 32px !important;
+  font-size: 1.1rem !important;
+  margin-top: 2rem !important;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
+  transition: transform 0.2s ease !important;
+}
+
+.custom-gradient-swal .custom-swal-button:hover {
+  transform: translateY(-2px) !important;
+}
+
+.custom-gradient-swal .custom-swal-icon-wrapper {
+  border: none !important;
+  margin: 0 auto !important;
+}

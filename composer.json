@@ -1,0 +1,21 @@
+{
+    "name": "portfolio/business-website",
+    "description": "Premium Business Portfolio Website with PHP, MongoDB Atlas, and Cloudinary",
+    "type": "project",
+    "require": {
+        "php": ">=8.0",
+        "cloudinary/cloudinary_php": "^2.0",
+        "mongodb/mongodb": "^1.17",
+        "phpmailer/phpmailer": "^7.1",
+        "vlucas/phpdotenv": "^5.6"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    }
+}
