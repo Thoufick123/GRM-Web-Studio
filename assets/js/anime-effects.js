@@ -1,10 +1,20 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Logo Preloader Animation
+    // 1. Logo Preloader Animation (Desktop) / Fast Skeleton UI (Mobile)
     const preloader = document.getElementById('preloader');
     const loaderLogo = document.getElementById('loader-logo');
     const headerLogoImg = document.getElementById('header-logo-img');
+    const isMobileViewport = window.matchMedia('(max-width: 767.98px)').matches;
 
-    if (preloader && loaderLogo && headerLogoImg) {
+    if (preloader && isMobileViewport) {
+        if (headerLogoImg) headerLogoImg.style.opacity = '1';
+        setTimeout(() => {
+            preloader.style.opacity = '0';
+            setTimeout(() => {
+                preloader.style.display = 'none';
+                initHeroAnimations();
+            }, 250);
+        }, 250);
+    } else if (preloader && loaderLogo && headerLogoImg) {
         // Force scroll to top so target coordinates are accurate
         window.scrollTo(0, 0);
         

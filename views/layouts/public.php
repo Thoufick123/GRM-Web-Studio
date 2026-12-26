@@ -60,12 +60,34 @@ $settings = (new SiteSettings())->getSettings();
 </head>
 <body>
 <div style="overflow-x: hidden; width: 100%; position: relative; max-width: 100vw;">
-    <!-- Preloader -->
+    <!-- Preloader (Desktop: Logo Spinner, Mobile: Fast Skeleton UI) -->
     <div id="preloader">
         <div class="loader-wrapper">
             <div class="loader-ring"></div>
             <?php $logoUrl = !empty($settings['company']['logo']['url']) ? $settings['company']['logo']['url'] : App::asset('images/grm-logo.jpeg'); ?>
             <img src="<?= htmlspecialchars($logoUrl) ?>" alt="Loading..." id="loader-logo">
+        </div>
+        <div class="mobile-skeleton-loader" aria-hidden="true">
+            <div class="skeleton-nav">
+                <div class="skeleton-circle"></div>
+                <div class="skeleton-pill" style="width: 96px; height: 34px;"></div>
+            </div>
+            <div class="skeleton-hero">
+                <div class="skeleton-pill" style="width: 140px; height: 22px; margin-bottom: 14px;"></div>
+                <div class="skeleton-line" style="width: 88%; height: 28px; margin-bottom: 10px;"></div>
+                <div class="skeleton-line" style="width: 68%; height: 28px; margin-bottom: 16px;"></div>
+                <div class="skeleton-line" style="width: 95%; height: 14px; margin-bottom: 8px;"></div>
+                <div class="skeleton-line" style="width: 78%; height: 14px; margin-bottom: 22px;"></div>
+                <div class="d-flex gap-2 mb-4">
+                    <div class="skeleton-pill" style="width: 130px; height: 42px;"></div>
+                    <div class="skeleton-pill" style="width: 110px; height: 42px;"></div>
+                </div>
+                <div class="skeleton-card" style="height: 180px;"></div>
+            </div>
+            <div class="skeleton-grid">
+                <div class="skeleton-card" style="height: 130px;"></div>
+                <div class="skeleton-card" style="height: 130px;"></div>
+            </div>
         </div>
     </div>
     
