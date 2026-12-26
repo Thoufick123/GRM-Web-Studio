@@ -569,15 +569,26 @@ $hasRightColumn = ($eyebrowActive || $titleActive || $descActive || $quoteActive
             <?php foreach ($displayTeam as $member): ?>
                 <?php 
                     $themes = ['theme-purple', 'theme-blue', 'theme-orange'];
-                    $theme = $themes[($teamCounter - 1) % 3];
+                    $cardTheme = $member['cardTheme'] ?? 'auto';
+                    $customColor = (!empty($member['cardColor']) && preg_match('/^#[0-9a-fA-F]{6}$/', $member['cardColor'])) ? $member['cardColor'] : '#f97316';
+                    if (in_array($cardTheme, ['purple', 'blue', 'orange'], true)) {
+                        $theme = 'theme-' . $cardTheme;
+                    } elseif ($cardTheme === 'custom') {
+                        $theme = '';
+                    } else {
+                        $theme = $themes[($teamCounter - 1) % 3];
+                    }
+                    $bgStyle = ($cardTheme === 'custom') ? "style=\"background: linear-gradient(135deg, {$customColor} 0%, {$customColor}24 100%);\"" : '';
+                    $indexStyle = ($cardTheme === 'custom') ? "style=\"color: {$customColor}; border-color: {$customColor};\"" : '';
+                    $roleStyle = ($cardTheme === 'custom') ? "style=\"color: {$customColor};\"" : '';
                     $memberGap = (isset($member['imageTextGap']) && $member['imageTextGap'] !== '' && $member['imageTextGap'] !== null) ? (int)$member['imageTextGap'] : $globalTeamGap;
                     $memberImgHeight = (isset($member['imageMaxHeight']) && $member['imageMaxHeight'] !== '' && $member['imageMaxHeight'] !== null) ? (int)$member['imageMaxHeight'] : $globalTeamImgHeight;
                 ?>
                 <div class="swiper-slide" style="width: min(350px, 85vw);">
                     <div class="profile-card <?= $theme ?> reveal-scale delay-<?= (($teamCounter - 1) % 4 + 1) * 100 ?>">
                         <div class="profile-card-top">
-                            <div class="profile-card-bg"></div>
-                            <div class="profile-card-index"><?= sprintf("%02d", $teamCounter++) ?></div>
+                            <div class="profile-card-bg" <?= $bgStyle ?>></div>
+                            <div class="profile-card-index" <?= $indexStyle ?>><?= sprintf("%02d", $teamCounter++) ?></div>
                             <?php if (!empty($member['photo']['url'])): ?>
                                 <img class="profile-card-img" src="<?= htmlspecialchars($member['photo']['url']) ?>" alt="<?= htmlspecialchars($member['name']) ?>" style="max-height: <?= $memberImgHeight ?>px;">
                             <?php else: ?>
@@ -589,7 +600,7 @@ $hasRightColumn = ($eyebrowActive || $titleActive || $descActive || $quoteActive
                         
                         <div class="profile-card-content" style="padding-top: <?= $memberGap ?>px;">
                             <h3 class="profile-name"><?= htmlspecialchars($member['name']) ?></h3>
-                            <span class="profile-role"><?= htmlspecialchars($member['role']) ?></span>
+                            <span class="profile-role" <?= $roleStyle ?>><?= htmlspecialchars($member['role']) ?></span>
                             
                             <p class="profile-desc">
                                 <?= htmlspecialchars(!empty($member['bio']) ? $member['bio'] : (!empty($member['quote']) ? $member['quote'] : 'Passionate developer focused on building clean and efficient solutions.')) ?>

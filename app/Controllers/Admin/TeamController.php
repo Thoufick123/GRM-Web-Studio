@@ -83,6 +83,8 @@ class TeamController extends AdminController
             'imageMaxHeight' => (isset($input['imageMaxHeight']) && $input['imageMaxHeight'] !== '') ? max(150, min(350, (int)$input['imageMaxHeight'])) : null,
             'showStars' => isset($input['showStars']) && $input['showStars'] === '1',
             'starRating' => max(1, min(5, (int)($input['starRating'] ?? 5))),
+            'cardTheme' => in_array($input['cardTheme'] ?? 'auto', ['auto', 'purple', 'blue', 'orange', 'custom'], true) ? $input['cardTheme'] : 'auto',
+            'cardColor' => preg_match('/^#[0-9a-fA-F]{6}$/', $input['cardColor'] ?? '') ? $input['cardColor'] : '#f97316',
         ];
 
         // Process custom icons array
@@ -202,6 +204,8 @@ class TeamController extends AdminController
             'imageMaxHeight' => (isset($input['imageMaxHeight']) && $input['imageMaxHeight'] !== '') ? max(150, min(350, (int)$input['imageMaxHeight'])) : null,
             'showStars' => isset($input['showStars']) && $input['showStars'] === '1',
             'starRating' => max(1, min(5, (int)($input['starRating'] ?? 5))),
+            'cardTheme' => in_array($input['cardTheme'] ?? 'auto', ['auto', 'purple', 'blue', 'orange', 'custom'], true) ? $input['cardTheme'] : 'auto',
+            'cardColor' => preg_match('/^#[0-9a-fA-F]{6}$/', $input['cardColor'] ?? '') ? $input['cardColor'] : '#f97316',
         ];
 
         // Process custom icons array

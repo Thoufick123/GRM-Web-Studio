@@ -12,8 +12,8 @@ use App\Core\Csrf;
         <form action="<?= App::url('/admin/team/update/' . $member['_id']) ?>" method="POST" enctype="multipart/form-data">
             <input type="hidden" name="_csrf_token" value="<?= Csrf::token() ?>">
             
-            <div class="row">
-                <div class="col-md-8">
+            <div class="row g-4">
+                <div class="col-lg-7">
                     <div class="mb-3">
                         <label for="name" class="form-label fw-semibold">Name <span class="text-danger">*</span></label>
                         <input type="text" class="form-control" id="name" name="name" value="<?= htmlspecialchars($member['name'] ?? '') ?>" required>
@@ -128,105 +128,27 @@ use App\Core\Csrf;
                     <button type="button" class="btn btn-sm btn-outline-primary mb-3" id="add-custom-icon-btn">
                         <i class="fa-solid fa-plus me-1"></i> Add Custom Icon
                     </button>
+
+                    <?php include __DIR__ . '/_appearance_controls.php'; ?>
                 </div>
                 
-                <div class="col-md-4">
-                    <div class="card bg-light border-0 mb-4 shadow-sm">
-                        <div class="card-body">
-                            <h6 class="fw-bold mb-3"><i class="fa-solid fa-sliders me-2 text-primary"></i>Settings</h6>
-                            <div class="mb-3">
-                                <label for="status" class="form-label fw-semibold">Status</label>
-                                <select class="form-select" id="status" name="status">
-                                    <option value="active" <?= ($member['status'] ?? '') === 'active' ? 'selected' : '' ?>>Active</option>
-                                    <option value="inactive" <?= ($member['status'] ?? '') === 'inactive' ? 'selected' : '' ?>>Inactive</option>
-                                </select>
-                            </div>
-                            
-                            <div class="mb-3">
-                                <label for="sortOrder" class="form-label fw-semibold">Sort Order</label>
-                                <input type="number" class="form-control" id="sortOrder" name="sortOrder" value="<?= htmlspecialchars($member['sortOrder'] ?? '0') ?>">
-                            </div>
-                        </div>
-                    </div>
-
-                    <?php
-                        $memberGapVal = isset($member['imageTextGap']) && $member['imageTextGap'] !== null && $member['imageTextGap'] !== '' ? (int)$member['imageTextGap'] : '';
-                        $memberHeightVal = isset($member['imageMaxHeight']) && $member['imageMaxHeight'] !== null && $member['imageMaxHeight'] !== '' ? (int)$member['imageMaxHeight'] : '';
-                        $memberShowStars = !isset($member['showStars']) || $member['showStars'] === true || $member['showStars'] === '1' || $member['showStars'] === 1;
-                        $memberStars = max(1, min(5, (int)($member['starRating'] ?? 5)));
-                    ?>
-                    <div class="card border mb-4 shadow-sm">
-                        <div class="card-body">
-                            <div class="d-flex justify-content-between align-items-center mb-2">
-                                <h6 class="fw-bold mb-0"><i class="fa-solid fa-arrows-up-down me-2 text-primary"></i>Card Layout Override</h6>
-                                <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none" onclick="document.getElementById('imageTextGap').value='';document.getElementById('imageTextGapRange').value=GLOBAL_TEAM_GAP;document.getElementById('imageMaxHeight').value='';document.getElementById('imageMaxHeightRange').value=GLOBAL_TEAM_HEIGHT;updateTeamCardPreview();">Use Global</button>
-                            </div>
-                            <p class="text-muted small mb-3">Leave blank to inherit the global setting from About Page Settings.</p>
-
-                            <div class="mb-3">
-                                <label for="imageTextGap" class="form-label small fw-semibold">Image-to-Text Gap (px)</label>
-                                <div class="d-flex align-items-center gap-2">
-                                    <input type="range" class="form-range flex-grow-1" id="imageTextGapRange" min="0" max="120" value="<?= $memberGapVal !== '' ? $memberGapVal : (int)($globalTeamGap ?? 35) ?>" oninput="document.getElementById('imageTextGap').value = this.value; updateTeamCardPreview();">
-                                    <input type="number" class="form-control form-control-sm" style="width: 75px;" id="imageTextGap" name="imageTextGap" min="0" max="120" value="<?= htmlspecialchars((string)$memberGapVal) ?>" placeholder="Auto" oninput="if(this.value !== '') document.getElementById('imageTextGapRange').value = this.value; updateTeamCardPreview();">
-                                </div>
-                            </div>
-
-                            <div class="mb-3">
-                                <label for="imageMaxHeight" class="form-label small fw-semibold">Image Max Height (px)</label>
-                                <div class="d-flex align-items-center gap-2">
-                                    <input type="range" class="form-range flex-grow-1" id="imageMaxHeightRange" min="150" max="350" value="<?= $memberHeightVal !== '' ? $memberHeightVal : (int)($globalTeamImgHeight ?? 250) ?>" oninput="document.getElementById('imageMaxHeight').value = this.value; updateTeamCardPreview();">
-                                    <input type="number" class="form-control form-control-sm" style="width: 75px;" id="imageMaxHeight" name="imageMaxHeight" min="150" max="350" value="<?= htmlspecialchars((string)$memberHeightVal) ?>" placeholder="Auto" oninput="if(this.value !== '') document.getElementById('imageMaxHeightRange').value = this.value; updateTeamCardPreview();">
-                                </div>
-                            </div>
-
-                            <hr class="my-3">
-                            <div class="d-flex justify-content-between align-items-center mb-2">
-                                <label for="showStars" class="form-label small fw-semibold mb-0"><i class="fa-solid fa-star text-warning me-1"></i>Show Star Rating</label>
-                                <div class="form-check form-switch mb-0">
-                                    <input class="form-check-input" type="checkbox" role="switch" id="showStars" name="showStars" value="1" <?= $memberShowStars ? 'checked' : '' ?> onchange="document.getElementById('starRatingWrap').style.display = this.checked ? 'block' : 'none'; updateTeamCardPreview();">
-                                </div>
-                            </div>
-                            <div id="starRatingWrap" class="mb-2" style="<?= $memberShowStars ? '' : 'display: none;' ?>">
-                                <select class="form-select form-select-sm" id="starRating" name="starRating" onchange="updateTeamCardPreview();">
-                                    <?php for ($s = 5; $s >= 1; $s--): ?>
-                                        <option value="<?= $s ?>" <?= $memberStars === $s ? 'selected' : '' ?>><?= str_repeat('★', $s) . str_repeat('☆', 5 - $s) ?> (<?= $s ?> Star<?= $s > 1 ? 's' : '' ?>)</option>
-                                    <?php endfor; ?>
-                                </select>
-                            </div>
-
-                            <?php
-                                $previewName = $member['name'] ?? 'Team Member';
-                                $previewRole = $member['role'] ?? 'Full Stack Developer';
-                                $previewBio = $member['bio'] ?? '';
-                                $previewPhotoUrl = $member['photo']['url'] ?? '';
-                                $previewGap = $memberGapVal !== '' ? $memberGapVal : ($globalTeamGap ?? 35);
-                                $previewHeight = $memberHeightVal !== '' ? $memberHeightVal : ($globalTeamImgHeight ?? 250);
-                                $previewShowStars = $memberShowStars;
-                                $previewStars = $memberStars;
-                                include __DIR__ . '/_card_preview.php';
-                            ?>
-                        </div>
-                    </div>
-                    
-                    <div class="card border mb-3 shadow-sm">
-                        <div class="card-body">
-                            <label for="photo" class="form-label fw-semibold"><i class="fa-solid fa-camera me-2 text-primary"></i>Profile Photo</label>
-                            <div class="mb-2 text-center" id="photo-preview-container" <?= empty($member['photo']['url']) ? 'style="display: none;"' : '' ?>>
-                                <img id="photo-preview-img" src="<?= htmlspecialchars($member['photo']['url'] ?? '') ?>" class="border p-1 bg-white shadow-sm" style="max-height: 150px; max-width: 100%; object-fit: contain; border-radius: 8px;">
-                                <?php if (!empty($member['photo']['url'])): ?>
-                                <div class="mt-2 text-start">
-                                    <div class="form-check">
-                                        <input class="form-check-input" type="checkbox" name="remove_photo" id="remove_photo" value="1">
-                                        <label class="form-check-label text-danger small fw-semibold" for="remove_photo"><i class="fa-solid fa-trash me-1"></i>Remove current photo</label>
-                                    </div>
-                                </div>
-                                <?php endif; ?>
-                            </div>
-                            <input class="form-control" type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/webp,image/avif">
-                            <div class="form-text small text-muted mt-2">
-                                <i class="fa-solid fa-circle-info me-1 text-info"></i> Any uploaded image format will be automatically converted to <strong>PNG</strong> with AI background removal.
-                            </div>
-                        </div>
+                <div class="col-lg-5">
+                    <div style="position: sticky; top: 88px;">
+                        <?php
+                            $memberGapVal = isset($member['imageTextGap']) && $member['imageTextGap'] !== null && $member['imageTextGap'] !== '' ? (int)$member['imageTextGap'] : '';
+                            $memberHeightVal = isset($member['imageMaxHeight']) && $member['imageMaxHeight'] !== null && $member['imageMaxHeight'] !== '' ? (int)$member['imageMaxHeight'] : '';
+                            $previewName = $member['name'] ?? 'Team Member';
+                            $previewRole = $member['role'] ?? 'Full Stack Developer';
+                            $previewBio = $member['bio'] ?? '';
+                            $previewPhotoUrl = $member['photo']['url'] ?? '';
+                            $previewGap = $memberGapVal !== '' ? $memberGapVal : ($globalTeamGap ?? 35);
+                            $previewHeight = $memberHeightVal !== '' ? $memberHeightVal : ($globalTeamImgHeight ?? 250);
+                            $previewShowStars = !isset($member['showStars']) || $member['showStars'] === true || $member['showStars'] === '1' || $member['showStars'] === 1;
+                            $previewStars = max(1, min(5, (int)($member['starRating'] ?? 5)));
+                            $previewTheme = $member['cardTheme'] ?? 'auto';
+                            $previewColor = $member['cardColor'] ?? '#f97316';
+                            include __DIR__ . '/_card_preview.php';
+                        ?>
                     </div>
                 </div>
             </div>
@@ -365,58 +287,6 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     }
-
-    ['name', 'role', 'bio'].forEach(id => {
-        document.getElementById(id)?.addEventListener('input', () => updateTeamCardPreview());
-    });
-    updateTeamCardPreview();
 });
-
-const GLOBAL_TEAM_GAP = <?= (int)($globalTeamGap ?? 35) ?>;
-const GLOBAL_TEAM_HEIGHT = <?= (int)($globalTeamImgHeight ?? 250) ?>;
-
-function updateTeamCardPreview(overridePhotoSrc = null) {
-    const gapVal = document.getElementById('imageTextGap')?.value;
-    const heightVal = document.getElementById('imageMaxHeight')?.value;
-    const gap = (gapVal !== '' && gapVal !== undefined) ? parseInt(gapVal, 10) : GLOBAL_TEAM_GAP;
-    const height = (heightVal !== '' && heightVal !== undefined) ? parseInt(heightVal, 10) : GLOBAL_TEAM_HEIGHT;
-
-    const content = document.getElementById('previewCardContent');
-    const img = document.getElementById('previewCardImg');
-    const placeholder = document.getElementById('previewCardPlaceholder');
-    const badge = document.getElementById('previewMetricsBadge');
-
-    if (content) content.style.paddingTop = gap + 'px';
-    if (img) img.style.maxHeight = height + 'px';
-    if (badge) badge.textContent = `Gap: ${gap}px | Img: ${height}px`;
-
-    const nameEl = document.getElementById('previewCardName');
-    const roleEl = document.getElementById('previewCardRole');
-    const bioEl = document.getElementById('previewCardBio');
-    if (nameEl) nameEl.textContent = document.getElementById('name')?.value || 'Team Member';
-    if (roleEl) roleEl.textContent = document.getElementById('role')?.value || 'Full Stack Developer';
-    if (bioEl) bioEl.textContent = document.getElementById('bio')?.value || 'Passionate developer focused on building clean and efficient solutions.';
-
-    if (overridePhotoSrc !== null && img && placeholder) {
-        if (overridePhotoSrc) {
-            img.src = overridePhotoSrc;
-            img.style.display = 'block';
-            placeholder.style.display = 'none';
-        } else {
-            img.style.display = 'none';
-            placeholder.style.display = 'flex';
-        }
-    }
-
-    const showStars = document.getElementById('showStars')?.checked ?? true;
-    const rating = parseInt(document.getElementById('starRating')?.value || '5', 10);
-    const starsWrap = document.getElementById('previewCardStars');
-    if (starsWrap) {
-        starsWrap.style.display = showStars ? 'flex' : 'none';
-        starsWrap.querySelectorAll('.preview-star-icon').forEach(star => {
-            const val = parseInt(star.dataset.star, 10);
-            star.style.color = val <= rating ? '#FF532E' : '#CBD5E1';
-        });
-    }
-}
 </script>
+<?php include __DIR__ . '/_preview_script.php'; ?>
