@@ -38,7 +38,7 @@ class App
             // Dispatch the current request
             $this->router->dispatch($this->request);
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             $this->handleException($e);
         }
     }
@@ -81,9 +81,9 @@ class App
     }
 
     /**
-     * Handle uncaught exceptions
+     * Handle uncaught exceptions and errors
      */
-    private function handleException(\Exception $e): void
+    private function handleException(\Throwable $e): void
     {
         Logger::error('Unhandled exception', [
             'message' => $e->getMessage(),
