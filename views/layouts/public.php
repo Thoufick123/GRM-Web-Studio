@@ -68,10 +68,6 @@ $settings = (new SiteSettings())->getSettings();
             <img src="<?= htmlspecialchars($logoUrl) ?>" alt="Loading..." id="loader-logo">
         </div>
         <div class="mobile-skeleton-loader" aria-hidden="true">
-            <div class="skeleton-nav">
-                <div class="skeleton-circle"></div>
-                <div class="skeleton-pill" style="width: 96px; height: 34px;"></div>
-            </div>
             <div class="skeleton-hero">
                 <div class="skeleton-pill" style="width: 140px; height: 22px; margin-bottom: 14px;"></div>
                 <div class="skeleton-line" style="width: 88%; height: 28px; margin-bottom: 10px;"></div>
