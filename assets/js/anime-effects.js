@@ -7,13 +7,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (preloader && isMobileViewport) {
         if (headerLogoImg) headerLogoImg.style.opacity = '1';
+        preloader.style.opacity = '0';
         setTimeout(() => {
-            preloader.style.opacity = '0';
-            setTimeout(() => {
-                preloader.style.display = 'none';
-                initHeroAnimations();
-            }, 250);
-        }, 250);
+            preloader.style.display = 'none';
+            initHeroAnimations();
+        }, 150);
     } else if (preloader && loaderLogo && headerLogoImg) {
         // Force scroll to top so target coordinates are accurate
         window.scrollTo(0, 0);

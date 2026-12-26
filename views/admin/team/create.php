@@ -113,7 +113,7 @@ use App\Core\Csrf;
                         <div class="card-body">
                             <div class="d-flex justify-content-between align-items-center mb-2">
                                 <h6 class="fw-bold mb-0"><i class="fa-solid fa-arrows-up-down me-2 text-primary"></i>Card Layout Override</h6>
-                                <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none" onclick="document.getElementById('imageTextGap').value='';document.getElementById('imageTextGapRange').value=35;document.getElementById('imageMaxHeight').value='';document.getElementById('imageMaxHeightRange').value=250;">Use Global</button>
+                                <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none" onclick="document.getElementById('imageTextGap').value='';document.getElementById('imageTextGapRange').value=GLOBAL_TEAM_GAP;document.getElementById('imageMaxHeight').value='';document.getElementById('imageMaxHeightRange').value=GLOBAL_TEAM_HEIGHT;updateTeamCardPreview();">Use Global</button>
                             </div>
                             <p class="text-muted small mb-3">Leave blank to inherit the global setting from About Page Settings.</p>
 
@@ -125,13 +125,38 @@ use App\Core\Csrf;
                                 </div>
                             </div>
 
-                            <div class="mb-0">
+                            <div class="mb-3">
                                 <label for="imageMaxHeight" class="form-label small fw-semibold">Image Max Height (px)</label>
                                 <div class="d-flex align-items-center gap-2">
-                                    <input type="range" class="form-range flex-grow-1" id="imageMaxHeightRange" min="150" max="350" value="250" oninput="document.getElementById('imageMaxHeight').value = this.value">
-                                    <input type="number" class="form-control form-control-sm" style="width: 75px;" id="imageMaxHeight" name="imageMaxHeight" min="150" max="350" placeholder="Auto" oninput="if(this.value !== '') document.getElementById('imageMaxHeightRange').value = this.value">
+                                    <input type="range" class="form-range flex-grow-1" id="imageMaxHeightRange" min="150" max="350" value="<?= (int)($globalTeamImgHeight ?? 250) ?>" oninput="document.getElementById('imageMaxHeight').value = this.value; updateTeamCardPreview();">
+                                    <input type="number" class="form-control form-control-sm" style="width: 75px;" id="imageMaxHeight" name="imageMaxHeight" min="150" max="350" placeholder="Auto" oninput="if(this.value !== '') document.getElementById('imageMaxHeightRange').value = this.value; updateTeamCardPreview();">
                                 </div>
                             </div>
+
+                            <hr class="my-3">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <label for="showStars" class="form-label small fw-semibold mb-0"><i class="fa-solid fa-star text-warning me-1"></i>Show Star Rating</label>
+                                <div class="form-check form-switch mb-0">
+                                    <input class="form-check-input" type="checkbox" role="switch" id="showStars" name="showStars" value="1" checked onchange="document.getElementById('starRatingWrap').style.display = this.checked ? 'block' : 'none'; updateTeamCardPreview();">
+                                </div>
+                            </div>
+                            <div id="starRatingWrap" class="mb-2">
+                                <select class="form-select form-select-sm" id="starRating" name="starRating" onchange="updateTeamCardPreview();">
+                                    <option value="5" selected>★★★★★ (5 Stars)</option>
+                                    <option value="4">★★★★☆ (4 Stars)</option>
+                                    <option value="3">★★★☆☆ (3 Stars)</option>
+                                    <option value="2">★★☆☆☆ (2 Stars)</option>
+                                    <option value="1">★☆☆☆☆ (1 Star)</option>
+                                </select>
+                            </div>
+
+                            <?php
+                                $previewGap = $globalTeamGap ?? 35;
+                                $previewHeight = $globalTeamImgHeight ?? 250;
+                                $previewShowStars = true;
+                                $previewStars = 5;
+                                include __DIR__ . '/_card_preview.php';
+                            ?>
                         </div>
                     </div>
                     
@@ -254,13 +279,70 @@ document.addEventListener('DOMContentLoaded', function() {
                 reader.onload = function(e) {
                     photoPreviewImg.src = e.target.result;
                     photoPreviewContainer.style.display = 'block';
+                    updateTeamCardPreview(e.target.result);
                 };
                 reader.readAsDataURL(this.files[0]);
             } else {
                 photoPreviewContainer.style.display = 'none';
                 photoPreviewImg.src = '';
+                updateTeamCardPreview('');
             }
         });
     }
+
+    ['name', 'role', 'bio'].forEach(id => {
+        document.getElementById(id)?.addEventListener('input', () => updateTeamCardPreview());
+    });
+    document.getElementById('imageTextGap')?.addEventListener('input', () => updateTeamCardPreview());
+    document.getElementById('imageTextGapRange')?.addEventListener('input', () => updateTeamCardPreview());
+    updateTeamCardPreview();
 });
+
+const GLOBAL_TEAM_GAP = <?= (int)($globalTeamGap ?? 35) ?>;
+const GLOBAL_TEAM_HEIGHT = <?= (int)($globalTeamImgHeight ?? 250) ?>;
+
+function updateTeamCardPreview(overridePhotoSrc = null) {
+    const gapVal = document.getElementById('imageTextGap')?.value;
+    const heightVal = document.getElementById('imageMaxHeight')?.value;
+    const gap = (gapVal !== '' && gapVal !== undefined) ? parseInt(gapVal, 10) : GLOBAL_TEAM_GAP;
+    const height = (heightVal !== '' && heightVal !== undefined) ? parseInt(heightVal, 10) : GLOBAL_TEAM_HEIGHT;
+
+    const content = document.getElementById('previewCardContent');
+    const img = document.getElementById('previewCardImg');
+    const placeholder = document.getElementById('previewCardPlaceholder');
+    const badge = document.getElementById('previewMetricsBadge');
+
+    if (content) content.style.paddingTop = gap + 'px';
+    if (img) img.style.maxHeight = height + 'px';
+    if (badge) badge.textContent = `Gap: ${gap}px | Img: ${height}px`;
+
+    const nameEl = document.getElementById('previewCardName');
+    const roleEl = document.getElementById('previewCardRole');
+    const bioEl = document.getElementById('previewCardBio');
+    if (nameEl) nameEl.textContent = document.getElementById('name')?.value || 'Team Member';
+    if (roleEl) roleEl.textContent = document.getElementById('role')?.value || 'Full Stack Developer';
+    if (bioEl) bioEl.textContent = document.getElementById('bio')?.value || 'Passionate developer focused on building clean and efficient solutions.';
+
+    if (overridePhotoSrc !== null && img && placeholder) {
+        if (overridePhotoSrc) {
+            img.src = overridePhotoSrc;
+            img.style.display = 'block';
+            placeholder.style.display = 'none';
+        } else {
+            img.style.display = 'none';
+            placeholder.style.display = 'flex';
+        }
+    }
+
+    const showStars = document.getElementById('showStars')?.checked ?? true;
+    const rating = parseInt(document.getElementById('starRating')?.value || '5', 10);
+    const starsWrap = document.getElementById('previewCardStars');
+    if (starsWrap) {
+        starsWrap.style.display = showStars ? 'flex' : 'none';
+        starsWrap.querySelectorAll('.preview-star-icon').forEach(star => {
+            const val = parseInt(star.dataset.star, 10);
+            star.style.color = val <= rating ? '#FF532E' : '#CBD5E1';
+        });
+    }
+}
 </script>

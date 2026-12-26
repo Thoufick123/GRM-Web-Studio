@@ -29,7 +29,7 @@ $settings = (new SiteSettings())->getSettings();
     <!-- Custom CSS -->
     <link rel="stylesheet" href="<?= App::asset('css/variables.css') ?>">
     <link rel="stylesheet" href="<?= App::asset('css/base.css') ?>">
-    <link rel="stylesheet" href="<?= App::asset('css/components.css') ?>?v=<?= time() ?>">
+    <link rel="stylesheet" href="<?= App::asset('css/components.css') ?>">
     <link rel="stylesheet" href="<?= App::asset('css/home.css') ?>">
 
     <link rel="stylesheet" href="<?= App::asset('css/pages.css') ?>">
@@ -117,20 +117,20 @@ $settings = (new SiteSettings())->getSettings();
         </a>
     </div>
 
-    <!-- JavaScript -->
+    <!-- JavaScript (deferred so mobile renders without waiting for external CDNs) -->
     <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <!-- Swiper JS -->
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <!-- No Lenis -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
-    <script src="<?= App::asset('js/anime-effects.js') ?>"></script>
-    <script src="<?= App::asset('js/click-spark.js') ?>"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script defer src="<?= App::asset('js/anime-effects.js') ?>"></script>
+    <script defer src="<?= App::asset('js/click-spark.js') ?>"></script>
 
-    <script src="<?= App::asset('js/app.js') ?>"></script>
-    <script src="<?= App::asset('js/animations.js') ?>"></script>
+    <script defer src="<?= App::asset('js/app.js') ?>"></script>
+    <script defer src="<?= App::asset('js/animations.js') ?>"></script>
     
     <?php if (isset($pageJs)): ?>
         <?php foreach ($pageJs as $jsFile): ?>

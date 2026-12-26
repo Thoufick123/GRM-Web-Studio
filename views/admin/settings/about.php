@@ -125,9 +125,9 @@ use App\Core\Csrf;
                                 <div class="col-md-6">
                                     <label for="team_image_text_gap" class="form-label small fw-semibold">Image-to-Text Gap (px)</label>
                                     <div class="d-flex align-items-center gap-3">
-                                        <input type="range" class="form-range flex-grow-1" id="team_image_text_gap_range" min="0" max="120" value="<?= $teamGap ?>" oninput="document.getElementById('team_image_text_gap').value = this.value">
+                                        <input type="range" class="form-range flex-grow-1" id="team_image_text_gap_range" min="0" max="120" value="<?= $teamGap ?>" oninput="document.getElementById('team_image_text_gap').value = this.value; updateGlobalTeamPreview();">
                                         <div class="input-group" style="width: 110px;">
-                                            <input type="number" class="form-control form-control-sm" id="team_image_text_gap" name="team_image_text_gap" min="0" max="120" value="<?= $teamGap ?>" oninput="document.getElementById('team_image_text_gap_range').value = this.value || 0">
+                                            <input type="number" class="form-control form-control-sm" id="team_image_text_gap" name="team_image_text_gap" min="0" max="120" value="<?= $teamGap ?>" oninput="document.getElementById('team_image_text_gap_range').value = this.value || 0; updateGlobalTeamPreview();">
                                             <span class="input-group-text input-group-text-sm">px</span>
                                         </div>
                                     </div>
@@ -135,22 +135,38 @@ use App\Core\Csrf;
                                 <div class="col-md-6">
                                     <label for="team_image_max_height" class="form-label small fw-semibold">Image Max Height (px)</label>
                                     <div class="d-flex align-items-center gap-3">
-                                        <input type="range" class="form-range flex-grow-1" id="team_image_max_height_range" min="150" max="350" value="<?= $teamImgHeight ?>" oninput="document.getElementById('team_image_max_height').value = this.value">
+                                        <input type="range" class="form-range flex-grow-1" id="team_image_max_height_range" min="150" max="350" value="<?= $teamImgHeight ?>" oninput="document.getElementById('team_image_max_height').value = this.value; updateGlobalTeamPreview();">
                                         <div class="input-group" style="width: 110px;">
-                                            <input type="number" class="form-control form-control-sm" id="team_image_max_height" name="team_image_max_height" min="150" max="350" value="<?= $teamImgHeight ?>" oninput="document.getElementById('team_image_max_height_range').value = this.value || 150">
+                                            <input type="number" class="form-control form-control-sm" id="team_image_max_height" name="team_image_max_height" min="150" max="350" value="<?= $teamImgHeight ?>" oninput="document.getElementById('team_image_max_height_range').value = this.value || 150; updateGlobalTeamPreview();">
                                             <span class="input-group-text input-group-text-sm">px</span>
                                         </div>
                                     </div>
                                 </div>
                             </div>
+                            <?php
+                                $previewGap = $teamGap;
+                                $previewHeight = $teamImgHeight;
+                                include __DIR__ . '/../team/_card_preview.php';
+                            ?>
                         </div>
                     </div>
                     <script>
+                    function updateGlobalTeamPreview() {
+                        const gap = parseInt(document.getElementById('team_image_text_gap')?.value || '35', 10);
+                        const height = parseInt(document.getElementById('team_image_max_height')?.value || '250', 10);
+                        const content = document.getElementById('previewCardContent');
+                        const img = document.getElementById('previewCardImg');
+                        const badge = document.getElementById('previewMetricsBadge');
+                        if (content) content.style.paddingTop = gap + 'px';
+                        if (img) img.style.maxHeight = height + 'px';
+                        if (badge) badge.textContent = `Gap: ${gap}px | Img: ${height}px`;
+                    }
                     document.getElementById('resetTeamLayoutBtn')?.addEventListener('click', function() {
                         document.getElementById('team_image_text_gap').value = 35;
                         document.getElementById('team_image_text_gap_range').value = 35;
                         document.getElementById('team_image_max_height').value = 250;
                         document.getElementById('team_image_max_height_range').value = 250;
+                        updateGlobalTeamPreview();
                     });
                     </script>
                 </div>

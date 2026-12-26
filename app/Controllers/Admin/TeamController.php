@@ -44,8 +44,13 @@ class TeamController extends AdminController
 
     public function create(Request $request): void
     {
+        $settings = (new \App\Models\SiteSettings())->getSettings();
+        $about = $settings['about'] ?? [];
+
         $this->renderAdmin('admin.team.create', [
-            'title' => 'Add Team Member'
+            'title' => 'Add Team Member',
+            'globalTeamGap' => (int)($about['team_image_text_gap'] ?? 35),
+            'globalTeamImgHeight' => (int)($about['team_image_max_height'] ?? 250),
         ]);
     }
 
@@ -76,6 +81,8 @@ class TeamController extends AdminController
             'sortOrder' => (int)($input['sortOrder'] ?? 0),
             'imageTextGap' => (isset($input['imageTextGap']) && $input['imageTextGap'] !== '') ? max(0, min(120, (int)$input['imageTextGap'])) : null,
             'imageMaxHeight' => (isset($input['imageMaxHeight']) && $input['imageMaxHeight'] !== '') ? max(150, min(350, (int)$input['imageMaxHeight'])) : null,
+            'showStars' => isset($input['showStars']) && $input['showStars'] === '1',
+            'starRating' => max(1, min(5, (int)($input['starRating'] ?? 5))),
         ];
 
         // Process custom icons array
@@ -154,9 +161,14 @@ class TeamController extends AdminController
 
         if (!$member) Response::notFound();
 
+        $settings = (new \App\Models\SiteSettings())->getSettings();
+        $about = $settings['about'] ?? [];
+
         $this->renderAdmin('admin.team.edit', [
             'title' => 'Edit Team Member',
-            'member' => $member
+            'member' => $member,
+            'globalTeamGap' => (int)($about['team_image_text_gap'] ?? 35),
+            'globalTeamImgHeight' => (int)($about['team_image_max_height'] ?? 250),
         ]);
     }
 
@@ -188,6 +200,8 @@ class TeamController extends AdminController
             'sortOrder' => (int)($input['sortOrder'] ?? 0),
             'imageTextGap' => (isset($input['imageTextGap']) && $input['imageTextGap'] !== '') ? max(0, min(120, (int)$input['imageTextGap'])) : null,
             'imageMaxHeight' => (isset($input['imageMaxHeight']) && $input['imageMaxHeight'] !== '') ? max(150, min(350, (int)$input['imageMaxHeight'])) : null,
+            'showStars' => isset($input['showStars']) && $input['showStars'] === '1',
+            'starRating' => max(1, min(5, (int)($input['starRating'] ?? 5))),
         ];
 
         // Process custom icons array
