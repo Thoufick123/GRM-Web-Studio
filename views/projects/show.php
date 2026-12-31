@@ -1,66 +1,81 @@
 <?php
 use App\Core\App;
+
+$badge = trim((string)($project['industry'] ?? '')) !== ''
+    ? $project['industry']
+    : ($project['category']['name'] ?? '');
 ?>
 
-<div class="container" style="padding-top: calc(var(--space-xl) + 2rem);">
+<div class="container project-detail-container">
     <!-- Breadcrumb -->
-    <div class="reveal" style="margin-bottom: 2rem;">
-        <a href="<?= App::url('/projects') ?>" style="color: var(--color-text-secondary);"><i class="fa-solid fa-arrow-left"></i> Back to Portfolio</a>
+    <div class="reveal" style="margin-bottom: 1.5rem;">
+        <a href="<?= App::url('/projects') ?>" class="project-back-link">
+            <i class="fa-solid fa-arrow-left"></i> Back to Portfolio
+        </a>
     </div>
 
-    <!-- Header -->
-    <div class="reveal-scale">
-        <h1 style="font-size: clamp(2.5rem, 6vw, 5rem); margin-bottom: 1rem;"><?= htmlspecialchars($project['title']) ?></h1>
-        <?php if (!empty($project['shortDescription'])): ?>
-            <p style="font-size: 1.5rem; color: var(--color-text-primary); max-width: 800px;"><?= htmlspecialchars($project['shortDescription']) ?></p>
-        <?php endif; ?>
-    </div>
+    <!-- Split Hero -->
+    <div class="project-detail-hero reveal-scale">
+        <div class="project-detail-info">
+            <?php if (trim((string)$badge) !== ''): ?>
+                <span class="project-detail-badge"><?= htmlspecialchars(strtoupper($badge)) ?></span>
+            <?php endif; ?>
 
-    <!-- Hero Image -->
-    <?php if (!empty($project['coverImage']['url'])): ?>
-        <div class="project-hero reveal delay-100">
-            <img src="<?= htmlspecialchars($project['coverImage']['url']) ?>" alt="<?= htmlspecialchars($project['title']) ?>">
-        </div>
-    <?php endif; ?>
+            <h1 class="project-detail-title"><?= htmlspecialchars($project['title']) ?></h1>
 
-    <!-- Meta Information -->
-    <div class="project-meta reveal delay-200">
-        <?php if (!empty($project['clientName'])): ?>
-            <div class="meta-item">
-                <span class="meta-label">Client</span>
-                <span class="meta-value"><?= htmlspecialchars($project['clientName']) ?></span>
+            <?php if (!empty($project['shortDescription'])): ?>
+                <p class="project-detail-summary"><?= htmlspecialchars($project['shortDescription']) ?></p>
+            <?php endif; ?>
+
+            <!-- Meta Info -->
+            <div class="project-detail-meta">
+                <?php if (!empty($project['clientName'])): ?>
+                    <div class="meta-item">
+                        <span class="meta-label">Client</span>
+                        <span class="meta-value"><?= htmlspecialchars($project['clientName']) ?></span>
+                    </div>
+                <?php endif; ?>
+
+                <?php if (!empty($project['industry'])): ?>
+                    <div class="meta-item">
+                        <span class="meta-label">Industry</span>
+                        <span class="meta-value"><?= htmlspecialchars($project['industry']) ?></span>
+                    </div>
+                <?php endif; ?>
             </div>
-        <?php endif; ?>
-        
-        <?php if (!empty($project['industry'])): ?>
-            <div class="meta-item">
-                <span class="meta-label">Industry</span>
-                <span class="meta-value"><?= htmlspecialchars($project['industry']) ?></span>
-            </div>
-        <?php endif; ?>
-        
-        <?php if (!empty($project['services'])): ?>
-            <div class="meta-item">
-                <span class="meta-label">Services</span>
-                <span class="meta-value"><?= htmlspecialchars(implode(', ', $project['services'])) ?></span>
-            </div>
-        <?php endif; ?>
-        
-        <?php if (!empty($project['projectUrl'])): ?>
-            <div class="meta-item">
-                <span class="meta-label">Live Preview</span>
-                <a href="<?= htmlspecialchars($project['projectUrl']) ?>" target="_blank" rel="noopener" class="meta-value" style="color: var(--color-primary); display: flex; align-items: center; gap: 0.5rem;">
-                    Visit Site <i class="fa-solid fa-external-link-alt" style="font-size: 0.8em;"></i>
+
+            <?php if (!empty($project['services'])): ?>
+                <div class="project-detail-services">
+                    <?php foreach ($project['services'] as $svc): ?>
+                        <span class="project-service-pill"><?= htmlspecialchars($svc) ?></span>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
+
+            <div class="project-detail-actions">
+                <?php if (!empty($project['projectUrl'])): ?>
+                    <a href="<?= htmlspecialchars($project['projectUrl']) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-glow">
+                        Visit Live Site <i class="fa-solid fa-arrow-up-right-from-square ms-2"></i>
+                    </a>
+                <?php endif; ?>
+                <a href="<?= App::url('/contact') ?>" class="btn btn-outline">
+                    Start Similar Project
                 </a>
+            </div>
+        </div>
+
+        <?php if (!empty($project['coverImage']['url'])): ?>
+            <div class="project-detail-media">
+                <img src="<?= htmlspecialchars($project['coverImage']['url']) ?>" alt="<?= htmlspecialchars($project['title']) ?>">
             </div>
         <?php endif; ?>
     </div>
 
     <!-- Main Content -->
     <?php if (!empty($project['description'])): ?>
-        <div class="project-content reveal delay-300">
-            <!-- Using nl2br for simple formatting. In a real app, you might use a markdown parser or HTML sanitizer here -->
-            <div style="font-size: 1.125rem; line-height: 1.8;">
+        <div class="project-detail-body reveal delay-200">
+            <h2 class="project-detail-section-title">Project Overview</h2>
+            <div class="project-detail-description">
                 <?= nl2br(htmlspecialchars($project['description'])) ?>
             </div>
         </div>
@@ -68,10 +83,10 @@ use App\Core\App;
 </div>
 
 <!-- CTA -->
-<section class="section" style="margin-top: 4rem;">
+<section class="section" style="padding: 3rem 0 4rem;">
     <div class="container reveal">
-        <div style="text-align: center; border-top: 1px solid var(--color-border); padding-top: 4rem;">
-            <h2 style="margin-bottom: 2rem;">Like what you see?</h2>
+        <div style="text-align: center; border-top: 1px solid var(--color-border); padding-top: 3rem;">
+            <h2 style="margin-bottom: 1.5rem;">Like what you see?</h2>
             <a href="<?= App::url('/contact') ?>" class="btn btn-primary btn-glow">Start a Project</a>
         </div>
     </div>
