@@ -376,6 +376,24 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // 3. Inline Sort Order Update
+    const sortClientRows = () => {
+        const tbody = document.querySelector('#clientsTable tbody');
+        if (!tbody) return;
+        const rows = Array.from(tbody.querySelectorAll('tr.client-table-row'));
+        if (rows.length === 0) return;
+
+        rows.sort((a, b) => {
+            const orderA = parseInt(a.querySelector('.sort-order-input')?.value ?? '0', 10) || 0;
+            const orderB = parseInt(b.querySelector('.sort-order-input')?.value ?? '0', 10) || 0;
+            if (orderA !== orderB) return orderA - orderB;
+            const nameA = a.getAttribute('data-name') || '';
+            const nameB = b.getAttribute('data-name') || '';
+            return nameA.localeCompare(nameB);
+        });
+
+        rows.forEach(row => tbody.appendChild(row));
+    };
+
     const orderInputs = document.querySelectorAll('.sort-order-input');
     orderInputs.forEach(input => {
         input.addEventListener('change', function() {
@@ -391,8 +409,15 @@ document.addEventListener('DOMContentLoaded', function() {
                 body: formData,
                 headers: { 'X-Requested-With': 'XMLHttpRequest' }
             })
-            .then(res => res.json())
+            .then(async res => {
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || !data.success) {
+                    throw new Error(data.error || data.message || 'Failed to update sort order.');
+                }
+                return data;
+            })
             .then(data => {
+                sortClientRows();
                 if (typeof Swal !== 'undefined') {
                     const Toast = Swal.mixin({
                         toast: true,
@@ -407,7 +432,16 @@ document.addEventListener('DOMContentLoaded', function() {
                     });
                 }
             })
-            .catch(err => console.error(err));
+            .catch(err => {
+                console.error(err);
+                if (typeof Swal !== 'undefined') {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Order Update Failed',
+                        text: err.message || 'Could not save sort order. Please refresh and try again.'
+                    });
+                }
+            });
         });
     });
 
