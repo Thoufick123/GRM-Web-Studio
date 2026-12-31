@@ -52,14 +52,28 @@ use App\Core\App;
                             
                             <!-- Project Content -->
                             <div class="card-content">
-                                <?php if (!empty($project['industry']) || !empty($project['category']['name'])): ?>
-                                    <span class="card-category"><?= htmlspecialchars(strtoupper($project['industry'] ?? $project['category']['name'])) ?></span>
+                                <?php
+                                    $cardBadge = trim((string)($project['industry'] ?? '')) !== ''
+                                        ? $project['industry']
+                                        : ($project['category']['name'] ?? '');
+                                    $cardDesc = trim((string)($project['shortDescription'] ?? ''));
+                                    if ($cardDesc === '') {
+                                        $fullDesc = trim(strip_tags((string)($project['description'] ?? '')));
+                                        if ($fullDesc !== '') {
+                                            $cardDesc = mb_strlen($fullDesc) > 120 ? mb_substr($fullDesc, 0, 117) . '...' : $fullDesc;
+                                        } else {
+                                            $cardDesc = 'A comprehensive project showcasing modern development practices and scalable architecture.';
+                                        }
+                                    }
+                                ?>
+                                <?php if (trim((string)$cardBadge) !== ''): ?>
+                                    <span class="card-category"><?= htmlspecialchars(strtoupper($cardBadge)) ?></span>
                                 <?php endif; ?>
                                 
                                 <h3 class="card-title"><?= htmlspecialchars($project['title']) ?></h3>
                                 
                                 <p class="card-desc">
-                                    <?= htmlspecialchars($project['shortDescription'] ?? 'A comprehensive project showcasing modern development practices and scalable architecture.') ?>
+                                    <?= htmlspecialchars($cardDesc) ?>
                                 </p>
                                 
                                 <!-- Tech Stack -->
