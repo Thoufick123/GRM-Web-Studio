@@ -147,16 +147,16 @@ $user = Auth::user();
     </nav>
 
     <div id="content">
-        <header class="admin-header border-bottom-0 bg-transparent d-none" style="display: none !important; padding: 1.5rem 2.5rem;">
+        <header class="admin-header border-bottom-0 bg-transparent" style="padding: 1.5rem 2.5rem;">
             <div class="header-title">
-                <h4 style="font-weight: 700; color: #111827; letter-spacing: -0.5px; font-size: 1.5rem; margin-bottom: 0.25rem;"><?= $title ?? 'Dashboard' ?></h4>
-                <p style="color: #6b7280; font-size: 0.9rem;">Overview of your business performance</p>
+                <h4 style="font-weight: 700; letter-spacing: -0.5px; font-size: 1.5rem; margin-bottom: 0.25rem;"><?= htmlspecialchars($title ?? 'Dashboard') ?></h4>
+                <p style="font-size: 0.9rem;">Overview of your business performance</p>
             </div>
             
             <div class="header-actions">
                 <div class="search-bar d-none d-md-block">
                     <i class="fa-solid fa-search"></i>
-                    <input type="text" id="global-search-input" class="form-control bg-white" placeholder="Search anything...">
+                    <input type="text" id="global-search-input" class="form-control" placeholder="Search anything...">
                 </div>
                 
                 <div class="dropdown">
@@ -224,7 +224,7 @@ $user = Auth::user();
                     </div>
                 </div>
                 
-                <a href="#" class="action-icon" id="dark-theme-toggle">
+                <a href="#" class="action-icon" id="dark-theme-toggle" title="Toggle Dark/Light Theme" aria-label="Toggle Dark/Light Theme">
                     <i class="fa-regular fa-moon"></i>
                 </a>
                 

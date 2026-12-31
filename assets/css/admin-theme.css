@@ -828,3 +828,8 @@ body.dark-theme .notification-avatar:not(.new) {
     background: #2b2b40;
     color: #adb5bd;
 }
+
+body.dark-theme .action-icon,
+body.dark-theme .user-profile .name {
+    color: var(--admin-text-dark);
+}
