@@ -78,6 +78,21 @@ class TestimonialController extends AdminController
         Response::redirect('/admin/testimonials', 'Client rating added.');
     }
 
+    public function show(Request $request, array $params): void
+    {
+        $id = $params['id'] ?? '';
+        $testimonial = $this->testimonialModel->findById($id);
+
+        if (!$testimonial) {
+            Response::notFound();
+        }
+
+        $this->renderAdmin('admin.testimonials.show', [
+            'title' => 'View Client Rating',
+            'testimonial' => $testimonial
+        ]);
+    }
+
     public function edit(Request $request, array $params): void
     {
         $id = $params['id'] ?? '';

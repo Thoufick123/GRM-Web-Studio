@@ -70,6 +70,9 @@ use App\Core\Csrf;
                                 </form>
                             </td>
                             <td class="text-end">
+                                <a href="<?= App::url('/admin/testimonials/view/' . $testimonial['_id']) ?>" class="btn btn-sm btn-outline-info" title="View">
+                                    <i class="fa-solid fa-eye"></i>
+                                </a>
                                 <a href="<?= App::url('/admin/testimonials/edit/' . $testimonial['_id']) ?>" class="btn btn-sm btn-outline-primary" title="Edit">
                                     <i class="fa-solid fa-pen-to-square"></i>
                                 </a>

@@ -88,6 +88,7 @@ return function (Router $router) {
     $router->get('/admin/testimonials', ['App\Controllers\Admin\TestimonialController', 'index']);
     $router->get('/admin/testimonials/create', ['App\Controllers\Admin\TestimonialController', 'create']);
     $router->post('/admin/testimonials/store', ['App\Controllers\Admin\TestimonialController', 'store']);
+    $router->get('/admin/testimonials/view/{id}', ['App\Controllers\Admin\TestimonialController', 'show']);
     $router->get('/admin/testimonials/edit/{id}', ['App\Controllers\Admin\TestimonialController', 'edit']);
     $router->post('/admin/testimonials/update/{id}', ['App\Controllers\Admin\TestimonialController', 'update']);
     $router->post('/admin/testimonials/delete/{id}', ['App\Controllers\Admin\TestimonialController', 'delete']);
