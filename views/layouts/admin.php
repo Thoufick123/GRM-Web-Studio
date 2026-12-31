@@ -70,7 +70,7 @@ $user = Auth::user();
             </a>
             
             <a href="<?= App::url('/admin/testimonials') ?>" class="nav-link <?= str_starts_with($path, '/admin/testimonials') ? 'active' : '' ?>">
-                <i class="fa-solid fa-quote-left"></i> <span class="nav-text">Testimonials</span>
+                <i class="fa-solid fa-quote-left"></i> <span class="nav-text">Client Ratings</span>
             </a>
             
             <h6 class="sidebar-heading px-4 mt-3 mb-1 text-uppercase text-muted" style="font-size: 0.75rem; width: 100%;"><span class="nav-text">Management</span></h6>

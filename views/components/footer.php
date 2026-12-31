@@ -65,6 +65,61 @@ use App\Core\App;
                     <?php endif; ?>
                 </ul>
             </div>
+
+            <?php if (!empty($settings['footer']['showNewsletter'])): ?>
+            <!-- Newsletter Signup -->
+            <div>
+                <h4 style="margin-bottom: 1rem;">Newsletter</h4>
+                <p style="margin-bottom: 1rem; color: var(--color-text-secondary);">Subscribe to get our latest updates, insights, and project news.</p>
+                <form id="footer-newsletter-form" style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                    <input type="hidden" name="_csrf_token" value="<?= \App\Core\Csrf::token() ?>">
+                    <input type="email" name="email" required placeholder="Enter your email" aria-label="Email address for newsletter" style="flex: 1; min-width: 180px; padding: 0.65rem 1rem; border-radius: var(--radius-md); border: 1px solid var(--color-border); background: var(--color-bg-card); color: var(--color-text-primary);">
+                    <button type="submit" class="btn btn-primary" style="padding: 0.65rem 1.25rem; border-radius: var(--radius-md);">Subscribe</button>
+                </form>
+                <small id="footer-newsletter-msg" style="display: none; margin-top: 0.5rem;"></small>
+            </div>
+            <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                const nlForm = document.getElementById('footer-newsletter-form');
+                const nlMsg = document.getElementById('footer-newsletter-msg');
+                if (!nlForm) return;
+                nlForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const email = nlForm.querySelector('input[name="email"]').value.trim();
+                    const csrf = nlForm.querySelector('input[name="_csrf_token"]').value;
+                    if (!email) return;
+                    const formData = new FormData();
+                    formData.append('_csrf_token', csrf);
+                    formData.append('name', 'Newsletter Subscriber');
+                    formData.append('email', email);
+                    formData.append('phone', '0000000000');
+                    formData.append('company', 'Newsletter');
+                    formData.append('service', 'Newsletter');
+                    formData.append('message', 'Newsletter signup from footer: ' + email);
+                    fetch('<?= App::url('/api/contact') ?>', {
+                        method: 'POST',
+                        body: formData,
+                        headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                    })
+                    .then(async res => {
+                        const data = await res.json().catch(() => ({}));
+                        if (!res.ok || !data.success) {
+                            throw new Error(data.message || data.error || 'Subscription failed. Please try again.');
+                        }
+                        nlMsg.style.display = 'block';
+                        nlMsg.style.color = 'var(--color-success, #10b981)';
+                        nlMsg.textContent = 'Thank you for subscribing!';
+                        nlForm.reset();
+                    })
+                    .catch(err => {
+                        nlMsg.style.display = 'block';
+                        nlMsg.style.color = 'var(--color-danger, #ef4444)';
+                        nlMsg.textContent = err.message || 'Could not subscribe right now.';
+                    });
+                });
+            });
+            </script>
+            <?php endif; ?>
         </div>
 
         <div style="text-align: center; border-top: 1px solid var(--color-border); padding-top: 2rem;">

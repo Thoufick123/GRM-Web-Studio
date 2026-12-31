@@ -3,10 +3,10 @@ use App\Core\App;
 use App\Core\Csrf;
 ?>
 <div class="mb-4">
-    <h4 class="m-0 fw-bold mb-3">Manage Testimonials</h4>
+    <h4 class="m-0 fw-bold mb-3">Manage Client Ratings</h4>
     <ul class="nav nav-tabs">
         <li class="nav-item">
-            <a class="nav-link" href="<?= App::url('/admin/testimonials') ?>"><i class="fa-solid fa-list me-1"></i> List Testimonials</a>
+            <a class="nav-link" href="<?= App::url('/admin/testimonials') ?>"><i class="fa-solid fa-list me-1"></i> List Client Ratings</a>
         </li>
         <li class="nav-item">
             <a class="nav-link active" href="<?= App::url('/admin/testimonials/create') ?>"><i class="fa-solid fa-plus me-1"></i> Create New</a>
@@ -38,7 +38,7 @@ use App\Core\Csrf;
                     </div>
                     
                     <div class="mb-3">
-                        <label class="form-label">Testimonial Quote <span class="text-danger">*</span></label>
+                        <label class="form-label">Client Review / Quote <span class="text-danger">*</span></label>
                         <textarea name="quote" class="form-control" rows="4" required></textarea>
                     </div>
                 </div>
@@ -80,7 +80,7 @@ use App\Core\Csrf;
             
             <div class="text-end">
                 <a href="<?= App::url('/admin/testimonials') ?>" class="btn btn-secondary me-2">Cancel</a>
-                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-save me-1"></i> Save Testimonial</button>
+                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-save me-1"></i> Save Client Rating</button>
             </div>
         </form>
     </div>

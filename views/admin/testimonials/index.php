@@ -3,10 +3,10 @@ use App\Core\App;
 use App\Core\Csrf;
 ?>
 <div class="mb-4">
-    <h4 class="m-0 fw-bold mb-3">Manage Testimonials</h4>
+    <h4 class="m-0 fw-bold mb-3">Manage Client Ratings</h4>
     <ul class="nav nav-tabs">
         <li class="nav-item">
-            <a class="nav-link active" href="<?= App::url('/admin/testimonials') ?>"><i class="fa-solid fa-list me-1"></i> List Testimonials</a>
+            <a class="nav-link active" href="<?= App::url('/admin/testimonials') ?>"><i class="fa-solid fa-list me-1"></i> List Client Ratings</a>
         </li>
         <li class="nav-item">
             <a class="nav-link" href="<?= App::url('/admin/testimonials/create') ?>"><i class="fa-solid fa-plus me-1"></i> Create New</a>
@@ -16,7 +16,7 @@ use App\Core\Csrf;
 
 <div class="card shadow-sm border-0 mb-4">
     <div class="card-body bg-light rounded-top">
-        <p class="mb-0 text-muted">View, edit, and organize client testimonials shown on your website.</p>
+        <p class="mb-0 text-muted">View, edit, and organize client ratings shown on your website.</p>
     </div>
     
     <div class="table-responsive">
@@ -73,7 +73,7 @@ use App\Core\Csrf;
                                 <a href="<?= App::url('/admin/testimonials/edit/' . $testimonial['_id']) ?>" class="btn btn-sm btn-outline-primary" title="Edit">
                                     <i class="fa-solid fa-pen-to-square"></i>
                                 </a>
-                                <form action="<?= App::url('/admin/testimonials/delete/' . $testimonial['_id']) ?>" method="POST" class="d-inline" onsubmit="return confirm('Delete this testimonial?');">
+                                <form action="<?= App::url('/admin/testimonials/delete/' . $testimonial['_id']) ?>" method="POST" class="d-inline" onsubmit="return confirm('Delete this client rating?');">
                                     <?= Csrf::field() ?>
                                     <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete">
                                         <i class="fa-solid fa-trash"></i>
@@ -86,7 +86,7 @@ use App\Core\Csrf;
                     <tr>
                         <td colspan="6" class="text-center py-4 text-muted">
                             <i class="fa-regular fa-comment-dots fa-3x mb-3 text-light"></i>
-                            <p class="mb-0">No testimonials found.</p>
+                            <p class="mb-0">No client ratings found.</p>
                         </td>
                     </tr>
                 <?php endif; ?>

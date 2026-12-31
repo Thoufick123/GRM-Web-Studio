@@ -41,7 +41,7 @@ $inactiveClientsCount = $totalClients - $activeClientsCount;
 
 <!-- Stat Summary Cards -->
 <div class="row g-3 mb-4">
-    <div class="col-sm-6 col-lg-3">
+    <div class="col-sm-6 col-lg-4">
         <div class="card border-0 shadow-sm rounded-4 h-100 p-3 bg-white">
             <div class="d-flex align-items-center justify-content-between">
                 <div>
@@ -55,7 +55,7 @@ $inactiveClientsCount = $totalClients - $activeClientsCount;
         </div>
     </div>
     
-    <div class="col-sm-6 col-lg-3">
+    <div class="col-sm-6 col-lg-4">
         <div class="card border-0 shadow-sm rounded-4 h-100 p-3 bg-white">
             <div class="d-flex align-items-center justify-content-between">
                 <div>
@@ -69,7 +69,7 @@ $inactiveClientsCount = $totalClients - $activeClientsCount;
         </div>
     </div>
     
-    <div class="col-sm-6 col-lg-3">
+    <div class="col-sm-12 col-lg-4">
         <div class="card border-0 shadow-sm rounded-4 h-100 p-3 bg-white">
             <div class="d-flex align-items-center justify-content-between">
                 <div>
@@ -78,22 +78,6 @@ $inactiveClientsCount = $totalClients - $activeClientsCount;
                 </div>
                 <div class="rounded-circle bg-secondary bg-opacity-10 text-secondary d-flex align-items-center justify-content-center" style="width: 44px; height: 44px;">
                     <i class="fa-solid fa-circle-pause fs-5"></i>
-                </div>
-            </div>
-        </div>
-    </div>
-    
-    <div class="col-sm-6 col-lg-3">
-        <div class="card border-0 shadow-sm rounded-4 h-100 p-3 bg-white">
-            <div class="d-flex align-items-center justify-content-between">
-                <div>
-                    <div class="text-muted small fw-semibold text-uppercase" style="font-size: 0.72rem; letter-spacing: 0.5px;">Hero Section</div>
-                    <div class="fs-5 fw-bold mt-1" id="stat-visibility">
-                        <?= $heroClientsActive ? '<span class="text-success"><i class="fa-solid fa-broadcast-tower me-1"></i>Visible</span>' : '<span class="text-danger"><i class="fa-solid fa-eye-slash me-1"></i>Hidden</span>' ?>
-                    </div>
-                </div>
-                <div class="rounded-circle <?= $heroClientsActive ? 'bg-success bg-opacity-10 text-success' : 'bg-danger bg-opacity-10 text-danger' ?> d-flex align-items-center justify-content-center" id="stat-visibility-icon" style="width: 44px; height: 44px;">
-                    <i class="fa-solid <?= $heroClientsActive ? 'fa-eye' : 'fa-eye-slash' ?> fs-5"></i>
                 </div>
             </div>
         </div>
