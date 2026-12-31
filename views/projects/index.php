@@ -75,25 +75,37 @@ use App\Core\App;
                                 <p class="card-desc">
                                     <?= htmlspecialchars($cardDesc) ?>
                                 </p>
+
+                                <?php if (!empty($project['coverImage']['url'])): ?>
+                                    <div class="card-hover-logo">
+                                        <img src="<?= htmlspecialchars($project['coverImage']['url']) ?>" alt="<?= htmlspecialchars($project['title']) ?>">
+                                    </div>
+                                <?php endif; ?>
                                 
-                                <!-- Tech Stack -->
-                                <div class="card-tech-stack">
-                                    <?php 
-                                        $techs = !empty($project['services']) ? $project['services'] : ['React', 'Node.js', 'MongoDB', 'Express'];
-                                        foreach(array_slice($techs, 0, 4) as $tech): 
-                                    ?>
-                                        <span class="tech-pill"><?= htmlspecialchars($tech) ?></span>
-                                    <?php endforeach; ?>
-                                </div>
+                                <!-- Tech Stack / Services -->
+                                <?php $techs = array_values(array_filter(array_map('trim', (array)($project['services'] ?? [])))); ?>
+                                <?php if (!empty($techs)): ?>
+                                    <div class="card-tech-stack">
+                                        <?php foreach ($techs as $tech): ?>
+                                            <span class="tech-pill"><?= htmlspecialchars($tech) ?></span>
+                                        <?php endforeach; ?>
+                                    </div>
+                                <?php endif; ?>
                                 
                                 <!-- Actions -->
                                 <div class="card-actions">
-                                    <a href="<?= !empty($project['projectUrl']) ? htmlspecialchars($project['projectUrl']) : App::url('/projects/' . $project['slug']) ?>" class="card-btn-primary" target="_blank" rel="noopener">
-                                        Live Demo <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                                    </a>
-                                    <a href="#" class="card-btn-secondary">
-                                        GitHub <i class="fa-brands fa-github"></i>
-                                    </a>
+                                    <?php if (!empty($project['projectUrl'])): ?>
+                                        <a href="<?= htmlspecialchars($project['projectUrl']) ?>" class="card-btn-primary" target="_blank" rel="noopener">
+                                            Live Demo <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                        </a>
+                                        <a href="<?= App::url('/projects/' . $project['slug']) ?>" class="card-btn-secondary">
+                                            View Details <i class="fa-solid fa-arrow-right"></i>
+                                        </a>
+                                    <?php else: ?>
+                                        <a href="<?= App::url('/projects/' . $project['slug']) ?>" class="card-btn-primary">
+                                            View Details <i class="fa-solid fa-arrow-right"></i>
+                                        </a>
+                                    <?php endif; ?>
                                 </div>
                             </div>
                         </div>
