@@ -108,7 +108,7 @@ $settings = (new SiteSettings())->getSettings();
 
     <!-- WhatsApp Floating Button -->
     <?php 
-    $waPhone = '918825687780';
+    $waPhone = preg_replace('/[^0-9]/', '', $settings['contact']['phone'] ?? '') ?: '918825687780';
     $waText = urlencode("Hello GRM Web Studio! I'm interested in starting a new project.");
     ?>
     <div style="position: fixed; bottom: 30px; right: 30px; z-index: 9999;">

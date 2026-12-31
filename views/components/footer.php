@@ -59,7 +59,9 @@ use App\Core\App;
                     <?php if (!empty($settings['contact']['email'])): ?>
                         <li><i class="fa-solid fa-envelope" style="margin-right: 0.5rem; color: var(--color-primary);"></i> <a href="mailto:<?= htmlspecialchars($settings['contact']['email']) ?>"><?= htmlspecialchars($settings['contact']['email']) ?></a></li>
                     <?php endif; ?>
-                        <li><i class="fa-solid fa-phone" style="margin-right: 0.5rem; color: var(--color-primary);"></i> +91 88256 87780</li>
+                    <?php if (!empty($settings['contact']['phone'])): ?>
+                        <li><i class="fa-solid fa-phone" style="margin-right: 0.5rem; color: var(--color-primary);"></i> <a href="tel:<?= htmlspecialchars(preg_replace('/[^0-9+]/', '', $settings['contact']['phone'])) ?>"><?= htmlspecialchars($settings['contact']['phone']) ?></a></li>
+                    <?php endif; ?>
                     <?php if (!empty($settings['contact']['address'])): ?>
                         <li><i class="fa-solid fa-location-dot" style="margin-right: 0.5rem; color: var(--color-primary);"></i> <?= htmlspecialchars($settings['contact']['address']) ?></li>
                     <?php endif; ?>

@@ -416,15 +416,17 @@ body {
                 <hr class="horizontal-divider">
                 
                 <div class="contact-info-list">
+                    <?php if (!empty($contact['phone'])): ?>
                     <div class="info-item">
                         <div class="info-icon">
                             <i class="fa-solid fa-phone-volume"></i>
                         </div>
                         <div class="info-content">
                             <h5>Call us</h5>
-                            <p>+91 88256 87780</p>
+                            <a href="tel:<?= htmlspecialchars(preg_replace('/[^0-9+]/', '', $contact['phone'])) ?>"><?= htmlspecialchars($contact['phone']) ?></a>
                         </div>
                     </div>
+                    <?php endif; ?>
                     
                     <?php if (!empty($contact['email'])): ?>
                     <div class="info-item">
