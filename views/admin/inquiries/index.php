@@ -321,7 +321,7 @@ $hasActiveFilter = !empty($status) || !empty($service) || !empty($search);
                                 
                                 <!-- Reply Modal -->
                                 <div class="modal fade" id="replyModal<?= $inquiry['_id'] ?>" tabindex="-1" aria-hidden="true">
-                                    <div class="modal-dialog">
+                                    <div class="modal-dialog modal-lg modal-dialog-centered">
                                         <div class="modal-content" style="border-radius: 16px;">
                                             <div class="modal-header">
                                                 <h5 class="modal-title fw-bold" style="color: var(--admin-text-dark);"><i class="fa-solid fa-paper-plane text-primary me-2"></i>Reply to <?= htmlspecialchars($inquiry['name']) ?></h5>
@@ -341,7 +341,7 @@ $hasActiveFilter = !empty($status) || !empty($service) || !empty($search);
                                                                 <i class="fa-solid fa-bolt me-1"></i> Quick Template
                                                             </button>
                                                         </div>
-                                                        <textarea class="form-control" id="message<?= $inquiry['_id'] ?>" name="message" rows="6" required placeholder="Type your reply message here..."></textarea>
+                                                        <textarea class="form-control" id="message<?= $inquiry['_id'] ?>" name="message" rows="9" required placeholder="Type your reply message here..."></textarea>
                                                         <small class="form-text text-muted mt-2 d-block">This sends the email directly and logs the reply in the inquiry history.</small>
                                                     </div>
                                                 </div>
