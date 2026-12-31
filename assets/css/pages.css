@@ -108,7 +108,7 @@
 
 /* Optimized Project Detail Split Hero */
 .project-detail-container {
-  padding-top: 6.5rem;
+  padding-top: 7.5rem;
   padding-bottom: 2rem;
 }
 
@@ -161,9 +161,10 @@
 
 .project-detail-summary {
   font-size: 1.125rem;
-  line-height: 1.65;
-  color: var(--color-text-secondary);
-  margin-bottom: 1.5rem;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--color-text-primary);
+  margin-bottom: 1rem;
 }
 
 .project-detail-meta {
@@ -231,9 +232,10 @@
 }
 
 .project-detail-description {
-  font-size: 1.0625rem;
-  line-height: 1.8;
+  font-size: 1rem;
+  line-height: 1.75;
   color: var(--color-text-secondary);
+  margin-bottom: 1.5rem;
 }
 
 /* Contact Form */

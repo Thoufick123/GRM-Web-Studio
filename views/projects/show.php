@@ -27,22 +27,30 @@ $badge = trim((string)($project['industry'] ?? '')) !== ''
                 <p class="project-detail-summary"><?= htmlspecialchars($project['shortDescription']) ?></p>
             <?php endif; ?>
 
-            <!-- Meta Info -->
-            <div class="project-detail-meta">
-                <?php if (!empty($project['clientName'])): ?>
-                    <div class="meta-item">
-                        <span class="meta-label">Client</span>
-                        <span class="meta-value"><?= htmlspecialchars($project['clientName']) ?></span>
-                    </div>
-                <?php endif; ?>
+            <?php if (!empty($project['description'])): ?>
+                <div class="project-detail-description">
+                    <?= nl2br(htmlspecialchars($project['description'])) ?>
+                </div>
+            <?php endif; ?>
 
-                <?php if (!empty($project['industry'])): ?>
-                    <div class="meta-item">
-                        <span class="meta-label">Industry</span>
-                        <span class="meta-value"><?= htmlspecialchars($project['industry']) ?></span>
-                    </div>
-                <?php endif; ?>
-            </div>
+            <?php if (!empty($project['clientName']) || !empty($project['industry'])): ?>
+                <!-- Meta Info -->
+                <div class="project-detail-meta">
+                    <?php if (!empty($project['clientName'])): ?>
+                        <div class="meta-item">
+                            <span class="meta-label">Client</span>
+                            <span class="meta-value"><?= htmlspecialchars($project['clientName']) ?></span>
+                        </div>
+                    <?php endif; ?>
+
+                    <?php if (!empty($project['industry'])): ?>
+                        <div class="meta-item">
+                            <span class="meta-label">Industry</span>
+                            <span class="meta-value"><?= htmlspecialchars($project['industry']) ?></span>
+                        </div>
+                    <?php endif; ?>
+                </div>
+            <?php endif; ?>
 
             <?php if (!empty($project['services'])): ?>
                 <div class="project-detail-services">
@@ -70,24 +78,4 @@ $badge = trim((string)($project['industry'] ?? '')) !== ''
             </div>
         <?php endif; ?>
     </div>
-
-    <!-- Main Content -->
-    <?php if (!empty($project['description'])): ?>
-        <div class="project-detail-body reveal delay-200">
-            <h2 class="project-detail-section-title">Project Overview</h2>
-            <div class="project-detail-description">
-                <?= nl2br(htmlspecialchars($project['description'])) ?>
-            </div>
-        </div>
-    <?php endif; ?>
 </div>
-
-<!-- CTA -->
-<section class="section" style="padding: 3rem 0 4rem;">
-    <div class="container reveal">
-        <div style="text-align: center; border-top: 1px solid var(--color-border); padding-top: 3rem;">
-            <h2 style="margin-bottom: 1.5rem;">Like what you see?</h2>
-            <a href="<?= App::url('/contact') ?>" class="btn btn-primary btn-glow">Start a Project</a>
-        </div>
-    </div>
-</section>

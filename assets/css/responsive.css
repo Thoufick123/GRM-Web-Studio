@@ -35,7 +35,7 @@
 @media (min-width: 1200px) {
   .container {
     max-width: 100%;
-    padding: 0 2rem;
+    padding-inline: 2rem;
   }
 }
 
@@ -43,7 +43,7 @@
 @media (min-width: 1400px) {
   .container {
     max-width: 100%;
-    padding: 0 2.5rem;
+    padding-inline: 2.5rem;
   }
 }
 
