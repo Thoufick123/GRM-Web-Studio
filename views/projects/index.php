@@ -72,23 +72,15 @@ use App\Core\App;
                                 
                                 <h3 class="card-title"><?= htmlspecialchars($project['title']) ?></h3>
                                 
-<<<<<<< HEAD
-                                <?php if (!empty($project['shortDescription'])): ?>
-                                    <p class="card-desc">
-                                        <?= htmlspecialchars($project['shortDescription']) ?>
-                                    </p>
-                                <?php endif; ?>
+                                <p class="card-desc">
+                                    <?= htmlspecialchars($cardDesc) ?>
+                                </p>
 
                                 <?php if (!empty($project['coverImage']['url'])): ?>
                                     <div class="card-hover-logo">
                                         <img src="<?= htmlspecialchars($project['coverImage']['url']) ?>" alt="<?= htmlspecialchars($project['title']) ?>">
                                     </div>
                                 <?php endif; ?>
-=======
-                                <p class="card-desc">
-                                    <?= htmlspecialchars($cardDesc) ?>
-                                </p>
->>>>>>> 1f67ffed7ae171c6493a298ef6d2925c460cc831
                                 
                                 <!-- Tech Stack / Services -->
                                 <?php $techs = array_values(array_filter(array_map('trim', (array)($project['services'] ?? [])))); ?>
