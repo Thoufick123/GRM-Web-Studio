@@ -147,7 +147,7 @@ $user = Auth::user();
     </nav>
 
     <div id="content">
-        <header class="admin-header border-bottom-0 bg-transparent" style="padding: 1.5rem 2.5rem;">
+        <header class="admin-header" style="padding: 1rem 2.25rem;">
             <div class="header-title">
                 <h4 style="font-weight: 700; letter-spacing: -0.5px; font-size: 1.5rem; margin-bottom: 0.25rem;"><?= htmlspecialchars($title ?? 'Dashboard') ?></h4>
                 <p style="font-size: 0.9rem;">Overview of your business performance</p>
