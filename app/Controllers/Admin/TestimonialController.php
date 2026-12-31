@@ -28,7 +28,7 @@ class TestimonialController extends AdminController
         $testimonials = $this->testimonialModel->find([], ['sort' => ['sortOrder' => 1, 'createdAt' => -1]]);
 
         $this->renderAdmin('admin.testimonials.index', [
-            'title' => 'Testimonials',
+            'title' => 'Client Ratings',
             'testimonials' => $testimonials
         ]);
     }
@@ -36,7 +36,7 @@ class TestimonialController extends AdminController
     public function create(Request $request): void
     {
         $this->renderAdmin('admin.testimonials.create', [
-            'title' => 'Add Testimonial'
+            'title' => 'Add Client Rating'
         ]);
     }
 
@@ -75,7 +75,7 @@ class TestimonialController extends AdminController
 
         $id = $this->testimonialModel->insert($data);
         $this->activityService->log('create', 'testimonial', $id, "Created testimonial: {$input['name']}");
-        Response::redirect('/admin/testimonials', 'Testimonial added.');
+        Response::redirect('/admin/testimonials', 'Client rating added.');
     }
 
     public function edit(Request $request, array $params): void
@@ -86,7 +86,7 @@ class TestimonialController extends AdminController
         if (!$testimonial) Response::notFound();
 
         $this->renderAdmin('admin.testimonials.edit', [
-            'title' => 'Edit Testimonial',
+            'title' => 'Edit Client Rating',
             'testimonial' => $testimonial
         ]);
     }
@@ -127,7 +127,7 @@ class TestimonialController extends AdminController
 
         $this->testimonialModel->update($id, $data);
         $this->activityService->log('update', 'testimonial', $id, "Updated testimonial: {$input['name']}");
-        Response::redirect('/admin/testimonials', 'Testimonial updated.');
+        Response::redirect('/admin/testimonials', 'Client rating updated.');
     }
 
     public function delete(Request $request, array $params): void
@@ -136,7 +136,7 @@ class TestimonialController extends AdminController
         $id = $params['id'] ?? '';
         $this->testimonialModel->delete($id);
         $this->activityService->log('delete', 'testimonial', $id);
-        Response::redirect('/admin/testimonials', 'Testimonial deleted.');
+        Response::redirect('/admin/testimonials', 'Client rating deleted.');
     }
     
     public function toggleStatus(Request $request, array $params): void
@@ -145,6 +145,6 @@ class TestimonialController extends AdminController
         $id = $params['id'] ?? '';
         $this->testimonialModel->toggleStatus($id);
         $this->activityService->log('update', 'testimonial', $id, "Toggled status");
-        Response::back('Testimonial status updated successfully.', 'success');
+        Response::back('Client rating status updated successfully.', 'success');
     }
 }

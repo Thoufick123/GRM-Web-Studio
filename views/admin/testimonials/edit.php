@@ -3,7 +3,7 @@ use App\Core\App;
 use App\Core\Csrf;
 ?>
 <div class="d-flex justify-content-between align-items-center mb-4">
-    <h4 class="m-0 fw-bold">Edit Testimonial</h4>
+    <h4 class="m-0 fw-bold">Edit Client Rating</h4>
     <a href="<?= App::url('/admin/testimonials') ?>" class="btn btn-outline-secondary"><i class="fa-solid fa-arrow-left me-1"></i> Back to List</a>
 </div>
 
@@ -31,7 +31,7 @@ use App\Core\Csrf;
                     </div>
                     
                     <div class="mb-3">
-                        <label class="form-label">Testimonial Quote <span class="text-danger">*</span></label>
+                        <label class="form-label">Client Review / Quote <span class="text-danger">*</span></label>
                         <textarea name="quote" class="form-control" rows="4" required><?= htmlspecialchars($testimonial['quote']) ?></textarea>
                     </div>
                 </div>
@@ -79,7 +79,7 @@ use App\Core\Csrf;
             
             <div class="text-end">
                 <a href="<?= App::url('/admin/testimonials') ?>" class="btn btn-secondary me-2">Cancel</a>
-                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-save me-1"></i> Update Testimonial</button>
+                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-save me-1"></i> Update Client Rating</button>
             </div>
         </form>
     </div>

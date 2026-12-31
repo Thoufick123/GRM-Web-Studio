@@ -73,8 +73,10 @@ class Csrf
             }
         }
 
-        // Rotate token after every successful POST to prevent replay attacks
-        self::regenerate();
+        // Rotate token after non-AJAX POSTs; keep session token stable for concurrent/inline AJAX actions
+        if (!self::isAjax()) {
+            self::regenerate();
+        }
     }
 
     /**

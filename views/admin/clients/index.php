@@ -41,7 +41,7 @@ $inactiveClientsCount = $totalClients - $activeClientsCount;
 
 <!-- Stat Summary Cards -->
 <div class="row g-3 mb-4">
-    <div class="col-sm-6 col-lg-3">
+    <div class="col-sm-6 col-lg-4">
         <div class="card border-0 shadow-sm rounded-4 h-100 p-3 bg-white">
             <div class="d-flex align-items-center justify-content-between">
                 <div>
@@ -55,7 +55,7 @@ $inactiveClientsCount = $totalClients - $activeClientsCount;
         </div>
     </div>
     
-    <div class="col-sm-6 col-lg-3">
+    <div class="col-sm-6 col-lg-4">
         <div class="card border-0 shadow-sm rounded-4 h-100 p-3 bg-white">
             <div class="d-flex align-items-center justify-content-between">
                 <div>
@@ -69,7 +69,7 @@ $inactiveClientsCount = $totalClients - $activeClientsCount;
         </div>
     </div>
     
-    <div class="col-sm-6 col-lg-3">
+    <div class="col-sm-12 col-lg-4">
         <div class="card border-0 shadow-sm rounded-4 h-100 p-3 bg-white">
             <div class="d-flex align-items-center justify-content-between">
                 <div>
@@ -78,22 +78,6 @@ $inactiveClientsCount = $totalClients - $activeClientsCount;
                 </div>
                 <div class="rounded-circle bg-secondary bg-opacity-10 text-secondary d-flex align-items-center justify-content-center" style="width: 44px; height: 44px;">
                     <i class="fa-solid fa-circle-pause fs-5"></i>
-                </div>
-            </div>
-        </div>
-    </div>
-    
-    <div class="col-sm-6 col-lg-3">
-        <div class="card border-0 shadow-sm rounded-4 h-100 p-3 bg-white">
-            <div class="d-flex align-items-center justify-content-between">
-                <div>
-                    <div class="text-muted small fw-semibold text-uppercase" style="font-size: 0.72rem; letter-spacing: 0.5px;">Hero Section</div>
-                    <div class="fs-5 fw-bold mt-1" id="stat-visibility">
-                        <?= $heroClientsActive ? '<span class="text-success"><i class="fa-solid fa-broadcast-tower me-1"></i>Visible</span>' : '<span class="text-danger"><i class="fa-solid fa-eye-slash me-1"></i>Hidden</span>' ?>
-                    </div>
-                </div>
-                <div class="rounded-circle <?= $heroClientsActive ? 'bg-success bg-opacity-10 text-success' : 'bg-danger bg-opacity-10 text-danger' ?> d-flex align-items-center justify-content-center" id="stat-visibility-icon" style="width: 44px; height: 44px;">
-                    <i class="fa-solid <?= $heroClientsActive ? 'fa-eye' : 'fa-eye-slash' ?> fs-5"></i>
                 </div>
             </div>
         </div>
@@ -376,6 +360,24 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // 3. Inline Sort Order Update
+    const sortClientRows = () => {
+        const tbody = document.querySelector('#clientsTable tbody');
+        if (!tbody) return;
+        const rows = Array.from(tbody.querySelectorAll('tr.client-table-row'));
+        if (rows.length === 0) return;
+
+        rows.sort((a, b) => {
+            const orderA = parseInt(a.querySelector('.sort-order-input')?.value ?? '0', 10) || 0;
+            const orderB = parseInt(b.querySelector('.sort-order-input')?.value ?? '0', 10) || 0;
+            if (orderA !== orderB) return orderA - orderB;
+            const nameA = a.getAttribute('data-name') || '';
+            const nameB = b.getAttribute('data-name') || '';
+            return nameA.localeCompare(nameB);
+        });
+
+        rows.forEach(row => tbody.appendChild(row));
+    };
+
     const orderInputs = document.querySelectorAll('.sort-order-input');
     orderInputs.forEach(input => {
         input.addEventListener('change', function() {
@@ -391,8 +393,15 @@ document.addEventListener('DOMContentLoaded', function() {
                 body: formData,
                 headers: { 'X-Requested-With': 'XMLHttpRequest' }
             })
-            .then(res => res.json())
+            .then(async res => {
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || !data.success) {
+                    throw new Error(data.error || data.message || 'Failed to update sort order.');
+                }
+                return data;
+            })
             .then(data => {
+                sortClientRows();
                 if (typeof Swal !== 'undefined') {
                     const Toast = Swal.mixin({
                         toast: true,
@@ -407,7 +416,16 @@ document.addEventListener('DOMContentLoaded', function() {
                     });
                 }
             })
-            .catch(err => console.error(err));
+            .catch(err => {
+                console.error(err);
+                if (typeof Swal !== 'undefined') {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Order Update Failed',
+                        text: err.message || 'Could not save sort order. Please refresh and try again.'
+                    });
+                }
+            });
         });
     });
 

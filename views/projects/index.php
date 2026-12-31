@@ -52,12 +52,27 @@ use App\Core\App;
                             
                             <!-- Project Content -->
                             <div class="card-content">
-                                <?php if (!empty($project['industry']) || !empty($project['category']['name'])): ?>
-                                    <span class="card-category"><?= htmlspecialchars(strtoupper($project['industry'] ?? $project['category']['name'])) ?></span>
+                                <?php
+                                    $cardBadge = trim((string)($project['industry'] ?? '')) !== ''
+                                        ? $project['industry']
+                                        : ($project['category']['name'] ?? '');
+                                    $cardDesc = trim((string)($project['shortDescription'] ?? ''));
+                                    if ($cardDesc === '') {
+                                        $fullDesc = trim(strip_tags((string)($project['description'] ?? '')));
+                                        if ($fullDesc !== '') {
+                                            $cardDesc = mb_strlen($fullDesc) > 120 ? mb_substr($fullDesc, 0, 117) . '...' : $fullDesc;
+                                        } else {
+                                            $cardDesc = 'A comprehensive project showcasing modern development practices and scalable architecture.';
+                                        }
+                                    }
+                                ?>
+                                <?php if (trim((string)$cardBadge) !== ''): ?>
+                                    <span class="card-category"><?= htmlspecialchars(strtoupper($cardBadge)) ?></span>
                                 <?php endif; ?>
                                 
                                 <h3 class="card-title"><?= htmlspecialchars($project['title']) ?></h3>
                                 
+<<<<<<< HEAD
                                 <?php if (!empty($project['shortDescription'])): ?>
                                     <p class="card-desc">
                                         <?= htmlspecialchars($project['shortDescription']) ?>
@@ -69,6 +84,11 @@ use App\Core\App;
                                         <img src="<?= htmlspecialchars($project['coverImage']['url']) ?>" alt="<?= htmlspecialchars($project['title']) ?>">
                                     </div>
                                 <?php endif; ?>
+=======
+                                <p class="card-desc">
+                                    <?= htmlspecialchars($cardDesc) ?>
+                                </p>
+>>>>>>> 1f67ffed7ae171c6493a298ef6d2925c460cc831
                                 
                                 <!-- Tech Stack / Services -->
                                 <?php $techs = array_values(array_filter(array_map('trim', (array)($project['services'] ?? [])))); ?>

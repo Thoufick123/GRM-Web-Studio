@@ -72,8 +72,9 @@ class SettingsController extends AdminController
             ]
         ];
 
-        // Fetch existing to preserve non-updated nested items like logos
+        // Fetch existing to preserve non-updated nested items like logos and quick_links_active
         $existing = $this->settingsModel->getSettings();
+        $data['footer'] = array_merge($existing['footer'] ?? [], $data['footer']);
         $data['company']['logo'] = $existing['company']['logo'] ?? [];
         $data['company']['logoWhite'] = $existing['company']['logoWhite'] ?? [];
         $data['company']['favicon'] = $existing['company']['favicon'] ?? [];
