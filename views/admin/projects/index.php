@@ -137,7 +137,6 @@ $catCount = $stats['categories'] ?? 0;
                     <th class="ps-4 text-uppercase text-secondary" style="font-size: 0.75rem; font-weight: 600; width: 90px;">PREVIEW</th>
                     <th class="text-uppercase text-secondary" style="font-size: 0.75rem; font-weight: 600; width: 32%;">PROJECT TITLE & SLUG</th>
                     <th class="text-uppercase text-secondary" style="font-size: 0.75rem; font-weight: 600; width: 20%;">CATEGORY</th>
-                    <th class="text-uppercase text-secondary text-center" style="font-size: 0.75rem; font-weight: 600; width: 14%;">FEATURED</th>
                     <th class="text-uppercase text-secondary" style="font-size: 0.75rem; font-weight: 600; width: 18%;">STATUS</th>
                     <th class="pe-4 text-uppercase text-secondary text-end" style="font-size: 0.75rem; font-weight: 600; width: 140px;">ACTIONS</th>
                 </tr>
@@ -145,7 +144,7 @@ $catCount = $stats['categories'] ?? 0;
             <tbody>
                 <?php if (empty($projects['items'])): ?>
                     <tr>
-                        <td colspan="6" class="text-center py-5 text-muted">
+                        <td colspan="5" class="text-center py-5 text-muted">
                             <div class="py-4">
                                 <i class="fa-solid fa-briefcase fs-1 mb-3 text-secondary opacity-50"></i>
                                 <h6 class="fw-bold text-dark">No projects found</h6>
@@ -159,7 +158,6 @@ $catCount = $stats['categories'] ?? 0;
                 <?php else: ?>
                     <?php foreach ($projects['items'] as $project): 
                         $isActive = ($project['status'] ?? 'draft') === 'active';
-                        $isFeatured = !empty($project['isFeatured']);
                     ?>
                         <tr id="project-row-<?= $project['_id'] ?>" class="<?= $isActive ? '' : 'table-light opacity-75' ?>">
                             <td class="ps-4">
@@ -189,15 +187,6 @@ $catCount = $stats['categories'] ?? 0;
                                     </span>
                                 <?php else: ?>
                                     <span class="badge bg-light text-muted border px-2.5 py-1.5 rounded-pill">Uncategorized</span>
-                                <?php endif; ?>
-                            </td>
-                            <td class="text-center">
-                                <?php if ($isFeatured): ?>
-                                    <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle px-2.5 py-1 rounded-pill fw-semibold">
-                                        <i class="fa-solid fa-star me-1 text-warning"></i>Featured
-                                    </span>
-                                <?php else: ?>
-                                    <span class="text-muted small">-</span>
                                 <?php endif; ?>
                             </td>
                             <td>

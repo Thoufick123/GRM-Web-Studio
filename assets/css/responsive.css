@@ -5,14 +5,14 @@
 /* Small Devices (Landscape phones, 576px and up) */
 @media (min-width: 576px) {
   .container {
-    max-width: 540px;
+    max-width: 100%;
   }
 }
 
 /* Medium Devices (Tablets, 768px and up) */
 @media (min-width: 768px) {
   .container {
-    max-width: 720px;
+    max-width: 100%;
   }
   
   .section {
@@ -27,21 +27,23 @@
 /* Large Devices (Desktops, 992px and up) */
 @media (min-width: 992px) {
   .container {
-    max-width: 960px;
+    max-width: 100%;
   }
 }
 
 /* Extra Large Devices (Large Desktops, 1200px and up) */
 @media (min-width: 1200px) {
   .container {
-    max-width: 1140px;
+    max-width: 100%;
+    padding: 0 2rem;
   }
 }
 
 /* Extra Extra Large Devices (1400px and up) */
 @media (min-width: 1400px) {
   .container {
-    max-width: 1320px;
+    max-width: 100%;
+    padding: 0 2.5rem;
   }
 }
 
