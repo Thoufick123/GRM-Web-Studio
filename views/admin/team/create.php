@@ -101,6 +101,8 @@ use App\Core\Csrf;
                             $previewStars = 5;
                             $previewTheme = 'auto';
                             $previewColor = '#f97316';
+                            $previewTextTheme = 'auto';
+                            $previewTextColor = '#0f172a';
                             include __DIR__ . '/_card_preview.php';
                         ?>
                     </div>

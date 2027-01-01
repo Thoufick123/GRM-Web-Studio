@@ -57,12 +57,12 @@ $userName = $user['name'] ?? ($user['email'] ?? 'Super Admin');
             </div>
             <div class="d-flex align-items-baseline gap-2">
                 <h2 class="fw-bold mb-0 text-dark"><?= $stats['projects'] ?></h2>
-                <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2 py-1" style="font-size: 0.72rem;">
+                <span class="badge rounded-pill px-2 py-1" style="font-size: 0.72rem; background-color: rgba(110, 86, 207, 0.12); color: #6e56cf; border: 1px solid rgba(110, 86, 207, 0.3);">
                     <?= $stats['activeProjects'] ?> Published
                 </span>
             </div>
             <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top text-muted small" style="font-size: 0.78rem;">
-                <span><i class="fa-solid fa-pen-ruler me-1 text-secondary"></i><?= $stats['draftProjects'] ?> Drafts</span>
+                <span><i class="fa-solid fa-pen-ruler me-1" style="color: #6e56cf;"></i><?= $stats['draftProjects'] ?> Drafts</span>
                 <a href="<?= App::url('/admin/projects') ?>" class="text-primary text-decoration-none fw-semibold">Manage <i class="fa-solid fa-arrow-right ms-0.5"></i></a>
             </div>
         </div>
@@ -84,14 +84,14 @@ $userName = $user['name'] ?? ($user['email'] ?? 'Super Admin');
                         +<?= $stats['todayInquiries'] ?> Today
                     </span>
                 <?php else: ?>
-                    <span class="badge bg-light text-muted border rounded-pill px-2 py-1" style="font-size: 0.72rem;">
+                    <span class="badge rounded-pill px-2 py-1" style="font-size: 0.72rem; background-color: rgba(239, 68, 68, 0.12); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3);">
                         <?= $stats['newInquiries'] ?> Unread
                     </span>
                 <?php endif; ?>
             </div>
             <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top text-muted small" style="font-size: 0.78rem;">
-                <span><i class="fa-solid fa-check-double me-1 text-success"></i><?= $stats['resolvedInquiries'] ?> Resolved</span>
-                <a href="<?= App::url('/admin/inquiries') ?>" class="text-primary text-decoration-none fw-semibold">Inbox <i class="fa-solid fa-arrow-right ms-0.5"></i></a>
+                <span><i class="fa-solid fa-check-double me-1" style="color: #ef4444;"></i><?= $stats['resolvedInquiries'] ?> Resolved</span>
+                <a href="<?= App::url('/admin/inquiries') ?>" class="text-decoration-none fw-semibold" style="color: #ef4444;">Inbox <i class="fa-solid fa-arrow-right ms-0.5"></i></a>
             </div>
         </div>
     </div>
@@ -112,8 +112,8 @@ $userName = $user['name'] ?? ($user['email'] ?? 'Super Admin');
                 </span>
             </div>
             <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top text-muted small" style="font-size: 0.78rem;">
-                <span><i class="fa-solid fa-list-check me-1 text-info"></i><?= $stats['totalServices'] ?> Total</span>
-                <a href="<?= App::url('/admin/services') ?>" class="text-primary text-decoration-none fw-semibold">Services <i class="fa-solid fa-arrow-right ms-0.5"></i></a>
+                <span><i class="fa-solid fa-list-check me-1" style="color: #0ea5e9;"></i><?= $stats['totalServices'] ?> Total</span>
+                <a href="<?= App::url('/admin/services') ?>" class="text-decoration-none fw-semibold" style="color: #0ea5e9;">Services <i class="fa-solid fa-arrow-right ms-0.5"></i></a>
             </div>
         </div>
     </div>
@@ -129,13 +129,13 @@ $userName = $user['name'] ?? ($user['email'] ?? 'Super Admin');
             </div>
             <div class="d-flex align-items-baseline gap-2">
                 <h2 class="fw-bold mb-0 text-dark"><?= $stats['totalClients'] ?></h2>
-                <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2 py-1" style="font-size: 0.72rem;">
+                <span class="badge rounded-pill px-2 py-1" style="font-size: 0.72rem; background-color: rgba(245, 158, 11, 0.12); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3);">
                     <?= $stats['activeClients'] ?> Live in Hero
                 </span>
             </div>
             <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top text-muted small" style="font-size: 0.78rem;">
-                <span><i class="fa-solid fa-sliders me-1 text-warning"></i>Brand Partners</span>
-                <a href="<?= App::url('/admin/clients') ?>" class="text-primary text-decoration-none fw-semibold">Clients <i class="fa-solid fa-arrow-right ms-0.5"></i></a>
+                <span><i class="fa-solid fa-sliders me-1" style="color: #f59e0b;"></i>Brand Partners</span>
+                <a href="<?= App::url('/admin/clients') ?>" class="text-decoration-none fw-semibold" style="color: #f59e0b;">Clients <i class="fa-solid fa-arrow-right ms-0.5"></i></a>
             </div>
         </div>
     </div>
@@ -145,7 +145,7 @@ $userName = $user['name'] ?? ($user['email'] ?? 'Super Admin');
 <div class="row g-3 mb-4">
     <div class="col-6 col-lg-3">
         <div class="card border-0 shadow-sm rounded-4 p-3 bg-white d-flex flex-row align-items-center gap-3">
-            <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; background-color: rgba(110, 86, 207, 0.12); color: #6e56cf;">
+            <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; background-color: rgba(236, 72, 153, 0.12); color: #ec4899;">
                 <i class="fa-solid fa-users"></i>
             </div>
             <div>
@@ -157,7 +157,7 @@ $userName = $user['name'] ?? ($user['email'] ?? 'Super Admin');
 
     <div class="col-6 col-lg-3">
         <div class="card border-0 shadow-sm rounded-4 p-3 bg-white d-flex flex-row align-items-center gap-3">
-            <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; background-color: rgba(16, 185, 129, 0.12); color: #10b981;">
+            <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; background-color: rgba(249, 115, 22, 0.12); color: #f97316;">
                 <i class="fa-solid fa-quote-left"></i>
             </div>
             <div>
@@ -169,7 +169,7 @@ $userName = $user['name'] ?? ($user['email'] ?? 'Super Admin');
 
     <div class="col-6 col-lg-3">
         <div class="card border-0 shadow-sm rounded-4 p-3 bg-white d-flex flex-row align-items-center gap-3">
-            <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; background-color: rgba(14, 165, 233, 0.12); color: #0ea5e9;">
+            <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; background-color: rgba(136, 19, 55, 0.12); color: #881337;">
                 <i class="fa-solid fa-tags"></i>
             </div>
             <div>

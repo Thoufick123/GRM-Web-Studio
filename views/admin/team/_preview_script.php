@@ -26,6 +26,23 @@ function selectCardTheme(theme) {
     updateTeamCardPreview();
 }
 
+function selectCardTextTheme(theme) {
+    const input = document.getElementById('cardTextTheme');
+    if (input) input.value = theme;
+
+    document.querySelectorAll('.card-text-theme-btn').forEach(btn => {
+        const isActive = btn.dataset.textTheme === theme;
+        btn.classList.toggle('btn-primary', isActive);
+        btn.classList.toggle('text-white', isActive);
+        btn.classList.toggle('border-primary', isActive);
+        btn.classList.toggle('btn-white', !isActive);
+        btn.classList.toggle('bg-white', !isActive);
+        btn.classList.toggle('text-dark', !isActive);
+    });
+
+    updateTeamCardPreview();
+}
+
 function updateTeamCardPreview(overridePhotoSrc = null) {
     const gapVal = document.getElementById('imageTextGap')?.value;
     const heightVal = document.getElementById('imageMaxHeight')?.value;
@@ -63,6 +80,12 @@ function updateTeamCardPreview(overridePhotoSrc = null) {
         idxEl.style.borderColor = palette.accent;
     }
     if (roleEl) roleEl.style.color = palette.accent;
+
+    // Text color theme / custom color
+    const textTheme = document.getElementById('cardTextTheme')?.value || 'auto';
+    const customTextColor = document.getElementById('cardTextColor')?.value || '#0f172a';
+    if (nameEl) nameEl.style.color = textTheme === 'custom' ? customTextColor : '#0f172a';
+    if (bioEl) bioEl.style.color = textTheme === 'custom' ? customTextColor : '#475569';
 
     if (overridePhotoSrc !== null && img && placeholder) {
         if (overridePhotoSrc) {
@@ -112,6 +135,23 @@ document.addEventListener('DOMContentLoaded', function() {
     ['linkedin_active', 'twitter_active', 'github_active'].forEach(id => {
         document.getElementById(id)?.addEventListener('change', () => updateTeamCardPreview());
     });
+    updateTeamCardPreview();
+}
+
+function selectCardTextTheme(theme) {
+    const input = document.getElementById('cardTextTheme');
+    if (input) input.value = theme;
+
+    document.querySelectorAll('.card-text-theme-btn').forEach(btn => {
+        const isActive = btn.dataset.textTheme === theme;
+        btn.classList.toggle('btn-primary', isActive);
+        btn.classList.toggle('text-white', isActive);
+        btn.classList.toggle('border-primary', isActive);
+        btn.classList.toggle('btn-white', !isActive);
+        btn.classList.toggle('bg-white', !isActive);
+        btn.classList.toggle('text-dark', !isActive);
+    });
+
     updateTeamCardPreview();
 });
 </script>

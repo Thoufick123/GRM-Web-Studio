@@ -581,6 +581,9 @@ $hasRightColumn = ($eyebrowActive || $titleActive || $descActive || $quoteActive
                     $bgStyle = ($cardTheme === 'custom') ? "style=\"background: linear-gradient(135deg, {$customColor} 0%, {$customColor}24 100%);\"" : '';
                     $indexStyle = ($cardTheme === 'custom') ? "style=\"color: {$customColor}; border-color: {$customColor};\"" : '';
                     $roleStyle = ($cardTheme === 'custom') ? "style=\"color: {$customColor};\"" : '';
+                    $cardTextTheme = $member['cardTextTheme'] ?? 'auto';
+                    $customTextColor = (!empty($member['cardTextColor']) && preg_match('/^#[0-9a-fA-F]{6}$/', $member['cardTextColor'])) ? $member['cardTextColor'] : '#0f172a';
+                    $textColorStyle = ($cardTextTheme === 'custom') ? "style=\"color: {$customTextColor};\"" : '';
                     $memberGap = (isset($member['imageTextGap']) && $member['imageTextGap'] !== '' && $member['imageTextGap'] !== null) ? (int)$member['imageTextGap'] : $globalTeamGap;
                     $memberImgHeight = (isset($member['imageMaxHeight']) && $member['imageMaxHeight'] !== '' && $member['imageMaxHeight'] !== null) ? (int)$member['imageMaxHeight'] : $globalTeamImgHeight;
                 ?>
@@ -599,10 +602,10 @@ $hasRightColumn = ($eyebrowActive || $titleActive || $descActive || $quoteActive
                         </div>
                         
                         <div class="profile-card-content" style="padding-top: <?= $memberGap ?>px;">
-                            <h3 class="profile-name"><?= htmlspecialchars($member['name']) ?></h3>
+                            <h3 class="profile-name" <?= $textColorStyle ?>><?= htmlspecialchars($member['name']) ?></h3>
                             <span class="profile-role" <?= $roleStyle ?>><?= htmlspecialchars($member['role']) ?></span>
                             
-                            <p class="profile-desc">
+                            <p class="profile-desc" <?= $textColorStyle ?>>
                                 <?= htmlspecialchars(!empty($member['bio']) ? $member['bio'] : (!empty($member['quote']) ? $member['quote'] : 'Passionate developer focused on building clean and efficient solutions.')) ?>
                             </p>
                             

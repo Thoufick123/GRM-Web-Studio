@@ -147,6 +147,8 @@ use App\Core\Csrf;
                             $previewStars = max(1, min(5, (int)($member['starRating'] ?? 5)));
                             $previewTheme = $member['cardTheme'] ?? 'auto';
                             $previewColor = $member['cardColor'] ?? '#f97316';
+                            $previewTextTheme = $member['cardTextTheme'] ?? 'auto';
+                            $previewTextColor = $member['cardTextColor'] ?? '#0f172a';
                             include __DIR__ . '/_card_preview.php';
                         ?>
                     </div>

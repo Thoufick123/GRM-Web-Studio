@@ -13,6 +13,10 @@ $pShowStars = $previewShowStars ?? true;
 $pStars = max(1, min(5, (int)($previewStars ?? 5)));
 $pTheme = $previewTheme ?? 'auto';
 $pColor = (!empty($previewColor) && preg_match('/^#[0-9a-fA-F]{6}$/', $previewColor)) ? $previewColor : '#f97316';
+$pTextTheme = $previewTextTheme ?? 'auto';
+$pTextColor = (!empty($previewTextColor) && preg_match('/^#[0-9a-fA-F]{6}$/', $previewTextColor)) ? $previewTextColor : '#0f172a';
+$pNameColor = ($pTextTheme === 'custom') ? $pTextColor : '#0f172a';
+$pBioColor = ($pTextTheme === 'custom') ? $pTextColor : '#475569';
 
 $themeColors = [
     'purple' => ['grad' => 'linear-gradient(135deg, #a855f7 0%, #f3e8ff 100%)', 'accent' => '#a855f7'],
@@ -39,9 +43,9 @@ $activePalette = $themeColors[$pTheme] ?? $themeColors['auto'];
                 </div>
             </div>
             <div id="previewCardContent" style="padding: <?= $pGap ?>px 26px 26px 26px; text-align: left; position: relative; z-index: 4;">
-                <div id="previewCardName" style="font-size: 1.4rem; font-weight: 700; color: #0f172a; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><?= htmlspecialchars($pName) ?></div>
+                <div id="previewCardName" style="font-size: 1.4rem; font-weight: 700; color: <?= $pNameColor ?>; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><?= htmlspecialchars($pName) ?></div>
                 <div id="previewCardRole" style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.9px; color: <?= $activePalette['accent'] ?>; margin-bottom: 10px;"><?= htmlspecialchars($pRole) ?></div>
-                <div id="previewCardBio" style="font-size: 0.88rem; color: #475569; line-height: 1.5; margin-bottom: 14px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;"><?= htmlspecialchars($pBio) ?></div>
+                <div id="previewCardBio" style="font-size: 0.88rem; color: <?= $pBioColor ?>; line-height: 1.5; margin-bottom: 14px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;"><?= htmlspecialchars($pBio) ?></div>
                 <div id="previewCardStars" style="display: <?= $pShowStars ? 'flex' : 'none' ?>; gap: 4px; align-items: center; margin-bottom: 14px;">
                     <?php for ($i = 1; $i <= 5; $i++): ?>
                         <i class="fa-solid fa-star preview-star-icon" data-star="<?= $i ?>" style="font-size: 0.95rem; color: <?= $i <= $pStars ? '#FF532E' : '#CBD5E1' ?>;"></i>

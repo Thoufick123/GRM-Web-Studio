@@ -10,6 +10,8 @@ $memberShowStars = !isset($m['showStars']) || $m['showStars'] === true || $m['sh
 $memberStars = max(1, min(5, (int)($m['starRating'] ?? 5)));
 $memberTheme = $m['cardTheme'] ?? 'auto';
 $memberColor = (!empty($m['cardColor']) && preg_match('/^#[0-9a-fA-F]{6}$/', $m['cardColor'])) ? $m['cardColor'] : '#f97316';
+$memberTextTheme = $m['cardTextTheme'] ?? 'auto';
+$memberTextColor = (!empty($m['cardTextColor']) && preg_match('/^#[0-9a-fA-F]{6}$/', $m['cardTextColor'])) ? $m['cardTextColor'] : '#0f172a';
 $gGap = (int)($globalTeamGap ?? 35);
 $gHeight = (int)($globalTeamImgHeight ?? 250);
 ?>
@@ -55,6 +57,24 @@ $gHeight = (int)($globalTeamImgHeight ?? 250);
                 <span>Custom</span>
             </button>
             <input type="color" class="form-control form-control-color form-control-sm" id="cardColor" name="cardColor" value="<?= htmlspecialchars($memberColor) ?>" title="Pick custom card color" oninput="selectCardTheme('custom')">
+        </div>
+    </div>
+
+    <!-- Card Text Color -->
+    <div class="border-top pt-3 mt-3">
+        <label class="form-label fw-semibold d-block mb-2"><i class="fa-solid fa-font text-primary me-2"></i>Card Text Color</label>
+        <input type="hidden" name="cardTextTheme" id="cardTextTheme" value="<?= htmlspecialchars($memberTextTheme) ?>">
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <button type="button" class="btn btn-sm border d-flex align-items-center gap-2 card-text-theme-btn <?= $memberTextTheme === 'auto' ? 'btn-primary text-white border-primary' : 'btn-white bg-white text-dark' ?>" data-text-theme="auto" onclick="selectCardTextTheme('auto')">
+                <span style="width: 16px; height: 16px; border-radius: 50%; display: inline-block; background: linear-gradient(135deg, #0f172a, #475569); border: 1px solid rgba(0,0,0,0.15);"></span>
+                <span>Auto</span>
+            </button>
+            <div class="d-flex align-items-center gap-2 ms-1">
+                <button type="button" class="btn btn-sm border d-flex align-items-center gap-2 card-text-theme-btn <?= $memberTextTheme === 'custom' ? 'btn-primary text-white border-primary' : 'btn-white bg-white text-dark' ?>" data-text-theme="custom" onclick="selectCardTextTheme('custom')">
+                    <span>Custom</span>
+                </button>
+                <input type="color" class="form-control form-control-color form-control-sm" id="cardTextColor" name="cardTextColor" value="<?= htmlspecialchars($memberTextColor) ?>" title="Pick custom text color" oninput="selectCardTextTheme('custom')">
+            </div>
         </div>
     </div>
 </div>

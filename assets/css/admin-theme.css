@@ -839,3 +839,96 @@ body.dark-theme .user-profile .name {
 body.dark-theme .admin-header {
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
 }
+
+/* Admin Panel Primary Theme Color (#6E56CF) */
+:root {
+    --bs-primary: #6E56CF;
+    --bs-primary-rgb: 110, 86, 207;
+    --bs-primary-text-emphasis: #4e3aa1;
+    --bs-primary-bg-subtle: rgba(110, 86, 207, 0.12);
+    --bs-primary-border-subtle: rgba(110, 86, 207, 0.3);
+}
+
+.text-primary {
+    color: #6E56CF !important;
+}
+
+.bg-primary {
+    background-color: #6E56CF !important;
+}
+
+.bg-primary-subtle {
+    background-color: rgba(110, 86, 207, 0.12) !important;
+}
+
+.border-primary {
+    border-color: #6E56CF !important;
+}
+
+.border-primary-subtle {
+    border-color: rgba(110, 86, 207, 0.3) !important;
+}
+
+/* Admin Panel Primary Buttons (#6E56CF) */
+.btn-primary {
+    --bs-btn-color: #ffffff;
+    --bs-btn-bg: #6E56CF;
+    --bs-btn-border-color: #6E56CF;
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: #5b44b8;
+    --bs-btn-hover-border-color: #553fad;
+    --bs-btn-focus-shadow-rgb: 110, 86, 207;
+    --bs-btn-active-color: #ffffff;
+    --bs-btn-active-bg: #553fad;
+    --bs-btn-active-border-color: #4e3aa1;
+    --bs-btn-disabled-color: #ffffff;
+    --bs-btn-disabled-bg: #6E56CF;
+    --bs-btn-disabled-border-color: #6E56CF;
+    background-color: #6E56CF;
+    border-color: #6E56CF;
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible,
+.btn-primary:active,
+.btn-primary.active,
+.show > .btn-primary.dropdown-toggle {
+    background-color: #5b44b8;
+    border-color: #553fad;
+    color: #ffffff;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: #6E56CF;
+    --bs-btn-border-color: #6E56CF;
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: #6E56CF;
+    --bs-btn-hover-border-color: #6E56CF;
+    --bs-btn-focus-shadow-rgb: 110, 86, 207;
+    --bs-btn-active-color: #ffffff;
+    --bs-btn-active-bg: #6E56CF;
+    --bs-btn-active-border-color: #6E56CF;
+    --bs-btn-disabled-color: #6E56CF;
+    --bs-btn-disabled-bg: transparent;
+    --bs-btn-disabled-border-color: #6E56CF;
+    color: #6E56CF;
+    border-color: #6E56CF;
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus-visible,
+.btn-outline-primary:active,
+.btn-outline-primary.active,
+.btn-check:checked + .btn-outline-primary,
+.show > .btn-outline-primary.dropdown-toggle {
+    background-color: #6E56CF;
+    border-color: #6E56CF;
+    color: #ffffff;
+}
+
+.btn-link {
+    --bs-btn-color: #6E56CF;
+    --bs-btn-hover-color: #5b44b8;
+    --bs-btn-active-color: #553fad;
+    color: #6E56CF;
+}

@@ -3,6 +3,8 @@ use App\Core\App;
 use App\Core\Auth;
 use App\Core\Session;
 $user = Auth::user();
+$siteSettings = $settings ?? (new \App\Models\SiteSettings())->getSettings();
+$cmsLogoUrl = !empty($siteSettings['company']['logo']['url']) ? $siteSettings['company']['logo']['url'] : App::asset('images/grm-logo.jpeg');
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -32,10 +34,10 @@ $user = Auth::user();
 
     <nav id="sidebar">
         <div class="sidebar-brand">
-            <div class="brand-icon text-primary bg-transparent fs-2">
-                <i class="fa-solid fa-cube"></i>
+            <div class="brand-icon bg-transparent">
+                <img src="<?= htmlspecialchars($cmsLogoUrl) ?>" alt="CMS Logo" style="width: 42px; height: 42px; border-radius: 10px; object-fit: cover; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
             </div>
-            <h5>GRM Admin</h5>
+            <h5><?= htmlspecialchars(!empty($siteSettings['company']['name']) ? $siteSettings['company']['name'] : 'GRM Admin') ?></h5>
         </div>
         
         <?php $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH); ?>

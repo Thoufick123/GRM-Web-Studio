@@ -85,6 +85,8 @@ class TeamController extends AdminController
             'starRating' => max(1, min(5, (int)($input['starRating'] ?? 5))),
             'cardTheme' => in_array($input['cardTheme'] ?? 'auto', ['auto', 'purple', 'blue', 'orange', 'custom'], true) ? $input['cardTheme'] : 'auto',
             'cardColor' => preg_match('/^#[0-9a-fA-F]{6}$/', $input['cardColor'] ?? '') ? $input['cardColor'] : '#f97316',
+            'cardTextTheme' => in_array($input['cardTextTheme'] ?? 'auto', ['auto', 'custom'], true) ? $input['cardTextTheme'] : 'auto',
+            'cardTextColor' => preg_match('/^#[0-9a-fA-F]{6}$/', $input['cardTextColor'] ?? '') ? $input['cardTextColor'] : '#0f172a',
         ];
 
         // Process custom icons array
@@ -206,6 +208,8 @@ class TeamController extends AdminController
             'starRating' => max(1, min(5, (int)($input['starRating'] ?? 5))),
             'cardTheme' => in_array($input['cardTheme'] ?? 'auto', ['auto', 'purple', 'blue', 'orange', 'custom'], true) ? $input['cardTheme'] : 'auto',
             'cardColor' => preg_match('/^#[0-9a-fA-F]{6}$/', $input['cardColor'] ?? '') ? $input['cardColor'] : '#f97316',
+            'cardTextTheme' => in_array($input['cardTextTheme'] ?? 'auto', ['auto', 'custom'], true) ? $input['cardTextTheme'] : 'auto',
+            'cardTextColor' => preg_match('/^#[0-9a-fA-F]{6}$/', $input['cardTextColor'] ?? '') ? $input['cardTextColor'] : '#0f172a',
         ];
 
         // Process custom icons array
