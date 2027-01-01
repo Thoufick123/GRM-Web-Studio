@@ -433,6 +433,84 @@ $cmsLogoUrl = !empty($siteSettings['company']['logo']['url']) ? $siteSettings['c
                     }
                 });
             });
+
+            // Enhance native <select class="form-select"> with sleek #6E56CF custom dropdown
+            function enhanceAdminSelect(selectEl) {
+                if (!selectEl || selectEl.dataset.grmEnhanced === '1') return;
+                selectEl.dataset.grmEnhanced = '1';
+
+                const wrap = document.createElement('div');
+                wrap.className = 'grm-select-wrap' + (selectEl.classList.contains('form-select-sm') ? ' is-sm' : '');
+
+                const trigger = document.createElement('button');
+                trigger.type = 'button';
+                trigger.className = 'grm-select-trigger';
+
+                const labelSpan = document.createElement('span');
+                labelSpan.className = 'grm-select-label';
+
+                const arrow = document.createElement('i');
+                arrow.className = 'fa-solid fa-chevron-down grm-select-arrow';
+
+                trigger.appendChild(labelSpan);
+                trigger.appendChild(arrow);
+
+                const menu = document.createElement('div');
+                menu.className = 'grm-select-menu';
+
+                function syncFromSelect() {
+                    const selectedOpt = selectEl.options[selectEl.selectedIndex];
+                    labelSpan.textContent = selectedOpt ? selectedOpt.text : '';
+                    menu.innerHTML = '';
+                    Array.from(selectEl.options).forEach((opt, idx) => {
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = 'grm-select-option' + (idx === selectEl.selectedIndex ? ' is-selected' : '');
+                        btn.textContent = opt.text;
+                        if (idx === selectEl.selectedIndex) {
+                            const check = document.createElement('i');
+                            check.className = 'fa-solid fa-check';
+                            check.style.fontSize = '0.75rem';
+                            btn.appendChild(check);
+                        }
+                        btn.addEventListener('click', function(e) {
+                            e.stopPropagation();
+                            selectEl.selectedIndex = idx;
+                            selectEl.dispatchEvent(new Event('change', { bubbles: true }));
+                            syncFromSelect();
+                            wrap.classList.remove('open');
+                        });
+                        menu.appendChild(btn);
+                    });
+                }
+
+                trigger.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const wasOpen = wrap.classList.contains('open');
+                    document.querySelectorAll('.grm-select-wrap.open').forEach(w => w.classList.remove('open'));
+                    if (!wasOpen) wrap.classList.add('open');
+                });
+
+                selectEl.addEventListener('change', syncFromSelect);
+
+                selectEl.style.display = 'none';
+                selectEl.parentNode.insertBefore(wrap, selectEl);
+                wrap.appendChild(selectEl);
+                wrap.appendChild(trigger);
+                wrap.appendChild(menu);
+                syncFromSelect();
+            }
+
+            document.querySelectorAll('select.form-select').forEach(enhanceAdminSelect);
+
+            document.addEventListener('click', function() {
+                document.querySelectorAll('.grm-select-wrap.open').forEach(w => w.classList.remove('open'));
+            });
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    document.querySelectorAll('.grm-select-wrap.open').forEach(w => w.classList.remove('open'));
+                }
+            });
         });
     </script>
 </body>

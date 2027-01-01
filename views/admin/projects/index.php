@@ -204,16 +204,16 @@ $catCount = $stats['categories'] ?? 0;
                                 </div>
                             </td>
                             <td class="pe-4 text-end">
-                                <div class="btn-group btn-group-sm">
-                                    <a href="<?= App::url('/projects/' . $project['slug']) ?>" target="_blank" class="btn btn-outline-secondary" title="View Public Page">
+                                <div class="d-inline-flex align-items-center justify-content-end gap-2">
+                                    <a href="<?= App::url('/projects/' . $project['slug']) ?>" target="_blank" class="btn btn-sm btn-outline-secondary" title="View Public Page">
                                         <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     </a>
-                                    <a href="<?= App::url('/admin/projects/edit/' . $project['_id']) ?>" class="btn btn-outline-primary" title="Edit Project">
+                                    <a href="<?= App::url('/admin/projects/edit/' . $project['_id']) ?>" class="btn btn-sm btn-outline-primary" title="Edit Project">
                                         <i class="fa-solid fa-pen"></i>
                                     </a>
                                     <form action="<?= App::url('/admin/projects/delete/' . $project['_id']) ?>" method="POST" class="d-inline delete-project-form">
                                         <input type="hidden" name="_csrf_token" value="<?= Csrf::token() ?>">
-                                        <button type="button" class="btn btn-outline-danger btn-delete-project" title="Delete Project">
+                                        <button type="button" class="btn btn-sm btn-outline-danger btn-delete-project" title="Delete Project">
                                             <i class="fa-solid fa-trash"></i>
                                         </button>
                                     </form>

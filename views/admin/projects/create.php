@@ -2,16 +2,9 @@
 use App\Core\App;
 use App\Core\Csrf;
 ?>
-<div class="mb-4">
-    <h4 class="m-0 fw-bold mb-3">Manage Projects</h4>
-    <ul class="nav nav-tabs">
-        <li class="nav-item">
-            <a class="nav-link" href="<?= App::url('/admin/projects') ?>"><i class="fa-solid fa-list me-1"></i> List Projects</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link active" href="<?= App::url('/admin/projects/create') ?>"><i class="fa-solid fa-plus me-1"></i> Create New</a>
-        </li>
-    </ul>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="m-0 fw-bold">Create New Project</h4>
+    <a href="<?= App::url('/admin/projects') ?>" class="btn btn-outline-secondary"><i class="fa-solid fa-arrow-left me-1"></i> Back</a>
 </div>
 
 <div class="card shadow-sm border-0">
