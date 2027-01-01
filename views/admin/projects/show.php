@@ -26,10 +26,6 @@ use App\Core\Csrf;
                     <span class="badge <?= $project['status'] === 'active' ? 'bg-success' : 'bg-secondary' ?> py-2 px-3">
                         <?= ucfirst($project['status'] ?? 'draft') ?>
                     </span>
-                    
-                    <?php if (!empty($project['featured'])): ?>
-                        <span class="badge bg-warning text-dark py-2 px-3"><i class="fa-solid fa-star"></i> Featured</span>
-                    <?php endif; ?>
                 </div>
 
                 <div class="d-grid gap-2">

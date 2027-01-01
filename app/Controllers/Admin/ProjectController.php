@@ -107,7 +107,6 @@ class ProjectController extends AdminController
             'industry' => $input['industry'] ?? '',
             'projectUrl' => $input['projectUrl'] ?? '',
             'status' => $input['status'] ?? 'draft',
-            'featured' => isset($input['featured']) && $input['featured'] === '1',
             'seo' => [
                 'title' => $input['seoTitle'] ?? '',
                 'description' => $input['seoDescription'] ?? '',
@@ -206,7 +205,6 @@ class ProjectController extends AdminController
             'industry' => $input['industry'] ?? '',
             'projectUrl' => $input['projectUrl'] ?? '',
             'status' => $input['status'] ?? 'draft',
-            'featured' => isset($input['featured']) && $input['featured'] === '1',
             'seo' => [
                 'title' => $input['seoTitle'] ?? '',
                 'description' => $input['seoDescription'] ?? '',

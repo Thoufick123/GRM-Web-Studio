@@ -4,7 +4,7 @@ use App\Core\Csrf;
 ?>
 <div class="d-flex justify-content-between align-items-center mb-4">
     <h4 class="m-0 fw-bold">Edit Project</h4>
-    <a href="<?= App::url('/admin/projects') ?>" class="btn btn-outline-secondary"><i class="fa-solid fa-arrow-left"></i> Back</a>
+    <a href="<?= App::url('/admin/projects') ?>" class="btn btn-outline-secondary"><i class="fa-solid fa-arrow-left"></i> Back To Projects</a>
 </div>
 
 <div class="card shadow-sm border-0">
@@ -70,11 +70,6 @@ use App\Core\Csrf;
                                         </option>
                                     <?php endforeach; ?>
                                 </select>
-                            </div>
-                            
-                            <div class="form-check form-switch mb-3">
-                                <input class="form-check-input" type="checkbox" id="featured" name="featured" value="1" <?= !empty($project['featured']) ? 'checked' : '' ?>>
-                                <label class="form-check-label" for="featured">Featured Project</label>
                             </div>
                         </div>
                     </div>

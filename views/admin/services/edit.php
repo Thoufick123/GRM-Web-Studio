@@ -12,7 +12,7 @@ $benefitsText = !empty($service['benefits']) && is_array($service['benefits']) ?
         <small class="text-muted">Update service details, descriptions, features, and visibility</small>
     </div>
     <a href="<?= App::url('/admin/services') ?>" class="btn btn-outline-secondary">
-        <i class="fa-solid fa-arrow-left me-1"></i> Back to Services
+        <i class="fa-solid fa-arrow-left me-1"></i> Back To Services
     </a>
 </div>
 
@@ -69,11 +69,6 @@ $benefitsText = !empty($service['benefits']) && is_array($service['benefits']) ?
                                     <option value="active" <?= ($service['status'] ?? '') === 'active' ? 'selected' : '' ?>>Active (Published)</option>
                                     <option value="draft" <?= ($service['status'] ?? '') === 'draft' ? 'selected' : '' ?>>Draft (Hidden)</option>
                                 </select>
-                            </div>
-                            
-                            <div class="form-check form-switch mb-3">
-                                <input class="form-check-input" type="checkbox" role="switch" id="featured" name="featured" value="1" <?= (!empty($service['featured']) || !empty($service['isFeatured'])) ? 'checked' : '' ?>>
-                                <label class="form-check-label fw-semibold" for="featured">Featured Service</label>
                             </div>
                             
                             <div class="mb-3">

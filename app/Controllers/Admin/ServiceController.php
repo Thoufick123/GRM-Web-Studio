@@ -45,7 +45,6 @@ class ServiceController extends AdminController
             'total' => count($services),
             'active' => count(array_filter($services, fn($s) => ($s['status'] ?? 'draft') === 'active')),
             'draft' => count(array_filter($services, fn($s) => ($s['status'] ?? 'draft') !== 'active')),
-            'featured' => count(array_filter($services, fn($s) => !empty($s['featured']) || !empty($s['isFeatured']))),
         ];
 
         $this->renderAdmin('admin.services.index', [
@@ -88,7 +87,6 @@ class ServiceController extends AdminController
             'description' => $input['description'] ?? '',
             'icon' => $input['icon'] ?? '',
             'status' => $input['status'] ?? 'active',
-            'featured' => isset($input['featured']) && ($input['featured'] === '1' || $input['featured'] === true || $input['featured'] === 'on'),
             'sortOrder' => (int)($input['sortOrder'] ?? 0),
             'seo' => [
                 'title' => $input['seoTitle'] ?? '',
@@ -165,7 +163,6 @@ class ServiceController extends AdminController
             'description' => $input['description'] ?? '',
             'icon' => $input['icon'] ?? '',
             'status' => $input['status'] ?? 'active',
-            'featured' => isset($input['featured']) && ($input['featured'] === '1' || $input['featured'] === true || $input['featured'] === 'on'),
             'sortOrder' => (int)($input['sortOrder'] ?? 0),
             'seo' => [
                 'title' => $input['seoTitle'] ?? '',

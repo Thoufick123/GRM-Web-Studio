@@ -9,7 +9,7 @@ use App\Core\Csrf;
         <small class="text-muted">Create a new service offering for your agency catalog</small>
     </div>
     <a href="<?= App::url('/admin/services') ?>" class="btn btn-outline-secondary">
-        <i class="fa-solid fa-arrow-left me-1"></i> Back to Services
+        <i class="fa-solid fa-arrow-left me-1"></i> Back To Services
     </a>
 </div>
 
@@ -66,11 +66,6 @@ use App\Core\Csrf;
                                     <option value="active" selected>Active (Published)</option>
                                     <option value="draft">Draft (Hidden)</option>
                                 </select>
-                            </div>
-                            
-                            <div class="form-check form-switch mb-3">
-                                <input class="form-check-input" type="checkbox" role="switch" id="featured" name="featured" value="1">
-                                <label class="form-check-label fw-semibold" for="featured">Featured Service</label>
                             </div>
                             
                             <div class="mb-3">

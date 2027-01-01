@@ -6,7 +6,6 @@ $items = isset($services['items']) ? $services['items'] : $services;
 $totalCount = $stats['total'] ?? count($items);
 $activeCount = $stats['active'] ?? count(array_filter($items, fn($s) => ($s['status'] ?? 'draft') === 'active'));
 $draftCount = $stats['draft'] ?? ($totalCount - $activeCount);
-$featuredCount = $stats['featured'] ?? count(array_filter($items, fn($s) => !empty($s['featured']) || !empty($s['isFeatured'])));
 ?>
 
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
@@ -46,7 +45,7 @@ $featuredCount = $stats['featured'] ?? count(array_filter($items, fn($s) => !emp
 
 <!-- Stat Summary Cards -->
 <div class="row g-3 mb-4">
-    <div class="col-sm-6 col-lg-3">
+    <div class="col-sm-6 col-lg-4">
         <div class="card border-0 shadow-sm rounded-4 h-100 p-3 bg-white">
             <div class="d-flex align-items-center justify-content-between">
                 <div>
@@ -60,7 +59,7 @@ $featuredCount = $stats['featured'] ?? count(array_filter($items, fn($s) => !emp
         </div>
     </div>
     
-    <div class="col-sm-6 col-lg-3">
+    <div class="col-sm-6 col-lg-4">
         <div class="card border-0 shadow-sm rounded-4 h-100 p-3 bg-white">
             <div class="d-flex align-items-center justify-content-between">
                 <div>
@@ -74,7 +73,7 @@ $featuredCount = $stats['featured'] ?? count(array_filter($items, fn($s) => !emp
         </div>
     </div>
     
-    <div class="col-sm-6 col-lg-3">
+    <div class="col-sm-6 col-lg-4">
         <div class="card border-0 shadow-sm rounded-4 h-100 p-3 bg-white">
             <div class="d-flex align-items-center justify-content-between">
                 <div>
@@ -83,20 +82,6 @@ $featuredCount = $stats['featured'] ?? count(array_filter($items, fn($s) => !emp
                 </div>
                 <div class="rounded-circle bg-secondary bg-opacity-10 text-secondary d-flex align-items-center justify-content-center" style="width: 44px; height: 44px;">
                     <i class="fa-solid fa-eye-slash fs-5"></i>
-                </div>
-            </div>
-        </div>
-    </div>
-    
-    <div class="col-sm-6 col-lg-3">
-        <div class="card border-0 shadow-sm rounded-4 h-100 p-3 bg-white">
-            <div class="d-flex align-items-center justify-content-between">
-                <div>
-                    <div class="text-muted small fw-semibold text-uppercase" style="font-size: 0.72rem; letter-spacing: 0.5px;">Featured Services</div>
-                    <div class="fs-4 fw-bold text-warning mt-1"><?= $featuredCount ?></div>
-                </div>
-                <div class="rounded-circle bg-warning bg-opacity-10 text-warning d-flex align-items-center justify-content-center" style="width: 44px; height: 44px;">
-                    <i class="fa-solid fa-star fs-5"></i>
                 </div>
             </div>
         </div>
@@ -111,8 +96,8 @@ $featuredCount = $stats['featured'] ?? count(array_filter($items, fn($s) => !emp
             <span class="fw-bold text-dark">Services List</span>
             <span class="badge bg-light text-secondary border rounded-pill" id="service-count-pill"><?= $totalCount ?> Services</span>
         </div>
-        <div class="d-flex align-items-center gap-2" style="max-width: 320px; width: 100%;">
-            <div class="input-group input-group-sm">
+        <div class="d-flex align-items-center gap-2" style="max-width: 340px; width: 100%;">
+            <div class="input-group">
                 <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-search text-muted"></i></span>
                 <input type="text" id="serviceSearchInput" class="form-control bg-light border-start-0" placeholder="Search services...">
             </div>
@@ -126,8 +111,7 @@ $featuredCount = $stats['featured'] ?? count(array_filter($items, fn($s) => !emp
                 <tr>
                     <th class="ps-4 text-uppercase text-secondary" style="font-size: 0.75rem; font-weight: 600; width: 80px;">ICON</th>
                     <th class="text-uppercase text-secondary" style="font-size: 0.75rem; font-weight: 600; width: 32%;">SERVICE TITLE & SLUG</th>
-                    <th class="text-uppercase text-secondary" style="font-size: 0.75rem; font-weight: 600; width: 24%;">DESCRIPTION & DETAILS</th>
-                    <th class="text-uppercase text-secondary text-center" style="font-size: 0.75rem; font-weight: 600; width: 110px;">FEATURED</th>
+                    <th class="text-uppercase text-secondary" style="font-size: 0.75rem; font-weight: 600; width: 28%;">DESCRIPTION & DETAILS</th>
                     <th class="text-uppercase text-secondary text-center" style="font-size: 0.75rem; font-weight: 600; width: 100px;">ORDER</th>
                     <th class="text-uppercase text-secondary" style="font-size: 0.75rem; font-weight: 600; width: 160px;">STATUS</th>
                     <th class="pe-4 text-uppercase text-secondary text-end" style="font-size: 0.75rem; font-weight: 600; width: 130px;">ACTIONS</th>
@@ -136,7 +120,7 @@ $featuredCount = $stats['featured'] ?? count(array_filter($items, fn($s) => !emp
             <tbody>
                 <?php if (empty($items)): ?>
                     <tr id="no-services-row">
-                        <td colspan="7" class="text-center py-5 text-muted">
+                        <td colspan="6" class="text-center py-5 text-muted">
                             <div class="py-4">
                                 <i class="fa-solid fa-layer-group fs-1 mb-3 text-secondary opacity-50"></i>
                                 <h6 class="fw-bold text-dark">No services found</h6>
@@ -150,7 +134,6 @@ $featuredCount = $stats['featured'] ?? count(array_filter($items, fn($s) => !emp
                 <?php else: ?>
                     <?php foreach ($items as $service): 
                         $isActive = ($service['status'] ?? 'draft') === 'active';
-                        $isFeatured = !empty($service['featured']) || !empty($service['isFeatured']);
                         $iconClass = !empty($service['icon']) ? $service['icon'] : 'fa-solid fa-cube';
                     ?>
                         <tr id="service-row-<?= $service['_id'] ?>" class="service-table-row <?= $isActive ? '' : 'table-light opacity-75' ?>" data-title="<?= htmlspecialchars(strtolower($service['title'] ?? '')) ?>" data-slug="<?= htmlspecialchars(strtolower($service['slug'] ?? '')) ?>">
@@ -169,15 +152,6 @@ $featuredCount = $stats['featured'] ?? count(array_filter($items, fn($s) => !emp
                                 </div>
                                 <?php if (!empty($service['deliverables']) && is_array($service['deliverables'])): ?>
                                     <small class="text-secondary"><i class="fa-solid fa-check-circle text-success me-1"></i><?= count($service['deliverables']) ?> Deliverables</small>
-                                <?php endif; ?>
-                            </td>
-                            <td class="text-center">
-                                <?php if ($isFeatured): ?>
-                                    <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle px-2.5 py-1 rounded-pill fw-semibold">
-                                        <i class="fa-solid fa-star me-1 text-warning"></i>Featured
-                                    </span>
-                                <?php else: ?>
-                                    <span class="text-muted small">-</span>
                                 <?php endif; ?>
                             </td>
                             <td class="text-center">
@@ -203,16 +177,16 @@ $featuredCount = $stats['featured'] ?? count(array_filter($items, fn($s) => !emp
                                 </div>
                             </td>
                             <td class="pe-4 text-end">
-                                <div class="btn-group btn-group-sm">
-                                    <a href="<?= App::url('/services/' . $service['slug']) ?>" target="_blank" class="btn btn-outline-secondary" title="View Public Page">
+                                <div class="d-inline-flex align-items-center justify-content-end gap-2">
+                                    <a href="<?= App::url('/services/' . $service['slug']) ?>" target="_blank" class="btn btn-sm btn-outline-secondary" title="View Public Page">
                                         <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     </a>
-                                    <a href="<?= App::url('/admin/services/edit/' . $service['_id']) ?>" class="btn btn-outline-primary" title="Edit Service">
+                                    <a href="<?= App::url('/admin/services/edit/' . $service['_id']) ?>" class="btn btn-sm btn-outline-primary" title="Edit Service">
                                         <i class="fa-solid fa-pen"></i>
                                     </a>
                                     <form action="<?= App::url('/admin/services/delete/' . $service['_id']) ?>" method="POST" class="d-inline delete-service-form">
                                         <input type="hidden" name="_csrf_token" value="<?= Csrf::token() ?>">
-                                        <button type="button" class="btn btn-outline-danger btn-delete-service" title="Delete Service">
+                                        <button type="button" class="btn btn-sm btn-outline-danger btn-delete-service" title="Delete Service">
                                             <i class="fa-solid fa-trash"></i>
                                         </button>
                                     </form>

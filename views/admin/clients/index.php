@@ -184,13 +184,13 @@ $inactiveClientsCount = $totalClients - $activeClientsCount;
                                 </div>
                             </td>
                             <td class="pe-4 text-end">
-                                <div class="btn-group btn-group-sm">
-                                    <a href="<?= App::url('/admin/clients/edit/' . $client['_id']) ?>" class="btn btn-outline-primary" title="Edit Client">
+                                <div class="d-inline-flex align-items-center justify-content-end gap-2">
+                                    <a href="<?= App::url('/admin/clients/edit/' . $client['_id']) ?>" class="btn btn-sm btn-outline-primary" title="Edit Client">
                                         <i class="fa-solid fa-pen"></i>
                                     </a>
                                     <form action="<?= App::url('/admin/clients/delete/' . $client['_id']) ?>" method="POST" class="d-inline delete-client-form">
                                         <input type="hidden" name="_csrf_token" value="<?= Csrf::token() ?>">
-                                        <button type="button" class="btn btn-outline-danger btn-delete-client" title="Delete Client">
+                                        <button type="button" class="btn btn-sm btn-outline-danger btn-delete-client" title="Delete Client">
                                             <i class="fa-solid fa-trash"></i>
                                         </button>
                                     </form>

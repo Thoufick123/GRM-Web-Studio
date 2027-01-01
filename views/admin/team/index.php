@@ -159,12 +159,12 @@ $inactiveCount = $totalCount - $activeCount;
 
                             <!-- Actions -->
                             <td class="text-end pe-4">
-                                <div class="btn-group btn-group-sm" role="group">
-                                    <a href="<?= App::url('/admin/team/view/' . $member['_id']) ?>" class="btn btn-outline-info" title="View Profile"><i class="fa-solid fa-eye"></i></a>
-                                    <a href="<?= App::url('/admin/team/edit/' . $member['_id']) ?>" class="btn btn-outline-primary" title="Edit Profile"><i class="fa-solid fa-pen"></i></a>
+                                <div class="d-inline-flex align-items-center justify-content-end gap-2">
+                                    <a href="<?= App::url('/admin/team/view/' . $member['_id']) ?>" class="btn btn-sm btn-outline-info" title="View Profile"><i class="fa-solid fa-eye"></i></a>
+                                    <a href="<?= App::url('/admin/team/edit/' . $member['_id']) ?>" class="btn btn-sm btn-outline-primary" title="Edit Profile"><i class="fa-solid fa-pen"></i></a>
                                     <form action="<?= App::url('/admin/team/delete/' . $member['_id']) ?>" method="POST" class="d-inline" onsubmit="return confirm('Are you sure you want to delete <?= htmlspecialchars(addslashes($member['name'])) ?>?');">
                                         <input type="hidden" name="_csrf_token" value="<?= Csrf::token() ?>">
-                                        <button type="submit" class="btn btn-outline-danger" title="Delete Member"><i class="fa-solid fa-trash"></i></button>
+                                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete Member"><i class="fa-solid fa-trash"></i></button>
                                     </form>
                                 </div>
                             </td>

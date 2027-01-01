@@ -20,8 +20,8 @@ class HomeController extends Controller
         $settings = (new SiteSettings())->getSettings();
         
         $activeCategoriesCount = (new \App\Models\Category())->count(['status' => 'active']);
-        $projects = $activeCategoriesCount > 0 ? (new Project())->getFeatured(4) : [];
-        $services = (new Service())->getFeatured(6);
+        $projects = $activeCategoriesCount > 0 ? array_slice((new Project())->getActiveProjects(), 0, 4) : [];
+        $services = array_slice((new Service())->getActiveServices(), 0, 6);
         $testimonials = (new Testimonial())->getActiveTestimonials(5);
         $heroClientsActive = !isset($settings['hero_clients']['is_active']) 
             || $settings['hero_clients']['is_active'] === true 
