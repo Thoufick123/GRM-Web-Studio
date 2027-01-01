@@ -136,22 +136,5 @@ document.addEventListener('DOMContentLoaded', function() {
         document.getElementById(id)?.addEventListener('change', () => updateTeamCardPreview());
     });
     updateTeamCardPreview();
-}
-
-function selectCardTextTheme(theme) {
-    const input = document.getElementById('cardTextTheme');
-    if (input) input.value = theme;
-
-    document.querySelectorAll('.card-text-theme-btn').forEach(btn => {
-        const isActive = btn.dataset.textTheme === theme;
-        btn.classList.toggle('btn-primary', isActive);
-        btn.classList.toggle('text-white', isActive);
-        btn.classList.toggle('border-primary', isActive);
-        btn.classList.toggle('btn-white', !isActive);
-        btn.classList.toggle('bg-white', !isActive);
-        btn.classList.toggle('text-dark', !isActive);
-    });
-
-    updateTeamCardPreview();
 });
 </script>

@@ -10,18 +10,9 @@ $inactiveCount = $totalCount - $activeCount;
 
 <!-- Header Action Strip -->
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-    <ul class="nav nav-tabs border-bottom-0 mb-0">
-        <li class="nav-item">
-            <a class="nav-link active fw-semibold" href="<?= App::url('/admin/team') ?>">
-                <i class="fa-solid fa-users me-1 text-primary"></i> Team List
-            </a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link fw-semibold" href="<?= App::url('/admin/team/create') ?>">
-                <i class="fa-solid fa-plus me-1 text-success"></i> Create New
-            </a>
-        </li>
-    </ul>
+    <div>
+        <h4 class="m-0 fw-bold"><i class="fa-solid fa-users me-2 text-primary"></i>Team Members</h4>
+    </div>
     
     <div class="d-flex align-items-center gap-2">
         <span class="badge bg-light text-dark border px-3 py-2 rounded-pill small">

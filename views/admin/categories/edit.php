@@ -8,7 +8,7 @@ $isActive = ($category['status'] ?? 'active') === 'active';
         <h4 class="m-0 fw-bold">Edit Category</h4>
         <small class="text-muted">Update category details and active/inactive status</small>
     </div>
-    <a href="<?= App::url('/admin/categories') ?>" class="btn btn-outline-secondary"><i class="fa-solid fa-arrow-left me-1"></i> Back</a>
+    <a href="<?= App::url('/admin/categories') ?>" class="btn btn-outline-secondary"><i class="fa-solid fa-arrow-left me-1"></i> Back To Categories</a>
 </div>
 
 <div class="card shadow-sm border-0">

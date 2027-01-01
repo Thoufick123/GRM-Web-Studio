@@ -3,7 +3,7 @@ use App\Core\App;
 ?>
 <div class="d-flex justify-content-between align-items-center mb-4">
     <h4 class="m-0 fw-bold">View Team Member</h4>
-    <a href="<?= App::url('/admin/team') ?>" class="btn btn-outline-secondary"><i class="fa-solid fa-arrow-left"></i> Back to List</a>
+    <a href="<?= App::url('/admin/team') ?>" class="btn btn-outline-secondary"><i class="fa-solid fa-arrow-left"></i> Back To List</a>
 </div>
 
 <div class="row">
@@ -107,9 +107,6 @@ use App\Core\App;
                         <div class="list-group-item text-muted">No social links added.</div>
                     <?php endif; ?>
                 </div>
-            </div>
-            <div class="card-footer bg-white py-3">
-                <a href="<?= App::url('/admin/team/edit/' . $member['_id']) ?>" class="btn btn-primary">Edit Profile</a>
             </div>
         </div>
     </div>

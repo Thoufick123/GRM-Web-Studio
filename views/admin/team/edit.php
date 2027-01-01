@@ -4,7 +4,7 @@ use App\Core\Csrf;
 ?>
 <div class="d-flex justify-content-between align-items-center mb-4">
     <h4 class="m-0 fw-bold">Edit Team Member</h4>
-    <a href="<?= App::url('/admin/team') ?>" class="btn btn-outline-secondary"><i class="fa-solid fa-arrow-left me-1"></i> Back</a>
+    <a href="<?= App::url('/admin/team') ?>" class="btn btn-outline-secondary"><i class="fa-solid fa-arrow-left me-1"></i> Back To Teams</a>
 </div>
 
 <div class="card shadow-sm border-0">

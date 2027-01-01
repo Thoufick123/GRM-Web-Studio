@@ -7,7 +7,7 @@ use App\Core\Csrf;
         <h4 class="m-0 fw-bold">Add Category</h4>
         <small class="text-muted">Create a new project category for portfolio grouping</small>
     </div>
-    <a href="<?= App::url('/admin/categories') ?>" class="btn btn-outline-secondary"><i class="fa-solid fa-arrow-left me-1"></i> Back</a>
+    <a href="<?= App::url('/admin/categories') ?>" class="btn btn-outline-secondary"><i class="fa-solid fa-arrow-left me-1"></i> Back To Categories</a>
 </div>
 
 <div class="card shadow-sm border-0">
