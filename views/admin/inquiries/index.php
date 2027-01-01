@@ -308,14 +308,14 @@ $hasActiveFilter = !empty($status) || !empty($service) || !empty($search);
 
                             <!-- Actions -->
                             <td class="text-end">
-                                <div class="d-flex gap-2 align-items-center justify-content-end">
-                                    <a href="<?= App::url('/admin/inquiries/view/' . $inquiry['_id']) ?>" class="action-btn btn-view" title="View Full Details"><i class="fa-regular fa-eye"></i></a>
-                                    <button type="button" class="action-btn btn-mail" title="Reply via Email" data-bs-toggle="modal" data-bs-target="#replyModal<?= $inquiry['_id'] ?>">
+                                <div class="d-inline-flex gap-2 align-items-center justify-content-end">
+                                    <a href="<?= App::url('/admin/inquiries/view/' . $inquiry['_id']) ?>" class="btn btn-sm btn-outline-info" title="View Full Details"><i class="fa-solid fa-eye"></i></a>
+                                    <button type="button" class="btn btn-sm btn-outline-primary" title="Reply via Email" data-bs-toggle="modal" data-bs-target="#replyModal<?= $inquiry['_id'] ?>">
                                         <i class="fa-regular fa-envelope"></i>
                                     </button>
-                                    <form action="<?= App::url('/admin/inquiries/delete/' . $inquiry['_id']) ?>" method="POST" class="m-0" onsubmit="return confirm('Are you sure you want to delete this inquiry?');">
+                                    <form action="<?= App::url('/admin/inquiries/delete/' . $inquiry['_id']) ?>" method="POST" class="d-inline m-0" onsubmit="return confirm('Are you sure you want to delete this inquiry?');">
                                         <input type="hidden" name="_csrf_token" value="<?= Csrf::token() ?>">
-                                        <button type="submit" class="action-btn btn-trash" title="Delete"><i class="fa-regular fa-trash-can"></i></button>
+                                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete"><i class="fa-solid fa-trash"></i></button>
                                     </form>
                                 </div>
                                 

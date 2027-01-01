@@ -151,10 +151,7 @@ $cmsLogoUrl = !empty($siteSettings['company']['logo']['url']) ? $siteSettings['c
 
     <div id="content">
         <header class="admin-header" style="padding: 1rem 2.25rem;">
-            <div class="header-title">
-                <h4 style="font-weight: 700; letter-spacing: -0.5px; font-size: 1.5rem; margin-bottom: 0.25rem;"><?= htmlspecialchars($title ?? 'Dashboard') ?></h4>
-                <p style="font-size: 0.9rem;">Overview of your business performance</p>
-            </div>
+            <div class="header-title"></div>
             
             <div class="header-actions">
                 <div class="search-bar d-none d-md-block">
@@ -446,6 +443,8 @@ $cmsLogoUrl = !empty($siteSettings['company']['logo']['url']) ? $siteSettings['c
                 const trigger = document.createElement('button');
                 trigger.type = 'button';
                 trigger.className = 'grm-select-trigger';
+                if (selectEl.style.paddingLeft) trigger.style.paddingLeft = selectEl.style.paddingLeft;
+                if (selectEl.style.borderRadius) trigger.style.borderRadius = selectEl.style.borderRadius;
 
                 const labelSpan = document.createElement('span');
                 labelSpan.className = 'grm-select-label';
