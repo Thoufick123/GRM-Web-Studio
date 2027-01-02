@@ -5,10 +5,9 @@ use App\Core\App;
 <!-- Page Header -->
 <header class="page-header reveal">
     <div class="container">
-        <span class="hero-eyebrow">Our Story</span>
         <h1 class="page-title">About Us</h1>
         <?php if (!isset($about['story_active']) || $about['story_active']): ?>
-        <p style="font-size: 1.25rem; max-width: 600px; margin: 0 auto; color: var(--color-text-secondary);">
+        <p style="font-size: 1.25rem; margin: 0 auto; color: var(--color-text-secondary);">
             <?= nl2br(htmlspecialchars($about['story'] ?? 'We are a team of passionate creators, strategists, and technologists dedicated to building exceptional digital products.')) ?>
         </p>
         <?php endif; ?>
@@ -265,7 +264,7 @@ $hasRightColumn = ($eyebrowActive || $titleActive || $descActive || $quoteActive
 /* Founder Section Styles */
 #founder {
     background-color: #f4f6f8;
-    padding: 2.5rem 0;
+    padding: 2rem 0 4rem;
 }
 .founder-card {
     background: #ffffff;
@@ -276,7 +275,7 @@ $hasRightColumn = ($eyebrowActive || $titleActive || $descActive || $quoteActive
 
 @media (min-width: 768px) {
     .founder-card {
-        padding: 5rem 4rem;
+        padding: 2.5rem 3rem;
     }
     .border-end-md {
         border-right: 1px solid rgba(0,0,0,0.04);
@@ -561,7 +560,8 @@ $hasRightColumn = ($eyebrowActive || $titleActive || $descActive || $quoteActive
         <div class="swiper team-swiper" style="padding: 0.5rem 0 1rem 0; margin-bottom: 0;">
             <div class="swiper-wrapper">
             <?php 
-                $displayTeam = $team;
+                $originalTeamCount = count($team);
+                $displayTeam = ($originalTeamCount > 1 && $originalTeamCount < 10) ? array_merge($team, $team) : $team;
                 $teamCounter = 1; 
                 $globalTeamGap = isset($about['team_image_text_gap']) ? (int)$about['team_image_text_gap'] : 35;
                 $globalTeamImgHeight = isset($about['team_image_max_height']) ? (int)$about['team_image_max_height'] : 250;
@@ -580,10 +580,11 @@ $hasRightColumn = ($eyebrowActive || $titleActive || $descActive || $quoteActive
                     }
                     $bgStyle = ($cardTheme === 'custom') ? "style=\"background: linear-gradient(135deg, {$customColor} 0%, {$customColor}24 100%);\"" : '';
                     $indexStyle = ($cardTheme === 'custom') ? "style=\"color: {$customColor}; border-color: {$customColor};\"" : '';
-                    $roleStyle = ($cardTheme === 'custom') ? "style=\"color: {$customColor};\"" : '';
                     $cardTextTheme = $member['cardTextTheme'] ?? 'auto';
                     $customTextColor = (!empty($member['cardTextColor']) && preg_match('/^#[0-9a-fA-F]{6}$/', $member['cardTextColor'])) ? $member['cardTextColor'] : '#0f172a';
-                    $textColorStyle = ($cardTextTheme === 'custom') ? "style=\"color: {$customTextColor};\"" : '';
+                    $roleStyle = ($cardTextTheme === 'custom')
+                        ? "style=\"color: {$customTextColor};\""
+                        : (($cardTheme === 'custom') ? "style=\"color: {$customColor};\"" : '');
                     $memberGap = (isset($member['imageTextGap']) && $member['imageTextGap'] !== '' && $member['imageTextGap'] !== null) ? (int)$member['imageTextGap'] : $globalTeamGap;
                     $memberImgHeight = (isset($member['imageMaxHeight']) && $member['imageMaxHeight'] !== '' && $member['imageMaxHeight'] !== null) ? (int)$member['imageMaxHeight'] : $globalTeamImgHeight;
                 ?>
@@ -591,7 +592,7 @@ $hasRightColumn = ($eyebrowActive || $titleActive || $descActive || $quoteActive
                     <div class="profile-card <?= $theme ?> reveal-scale delay-<?= (($teamCounter - 1) % 4 + 1) * 100 ?>">
                         <div class="profile-card-top">
                             <div class="profile-card-bg" <?= $bgStyle ?>></div>
-                            <div class="profile-card-index" <?= $indexStyle ?>><?= sprintf("%02d", $teamCounter++) ?></div>
+                            <div class="profile-card-index" <?= $indexStyle ?>><?= sprintf("%02d", (($teamCounter++ - 1) % $originalTeamCount) + 1) ?></div>
                             <?php if (!empty($member['photo']['url'])): ?>
                                 <img class="profile-card-img" src="<?= htmlspecialchars($member['photo']['url']) ?>" alt="<?= htmlspecialchars($member['name']) ?>" style="max-height: <?= $memberImgHeight ?>px;">
                             <?php else: ?>
@@ -602,10 +603,10 @@ $hasRightColumn = ($eyebrowActive || $titleActive || $descActive || $quoteActive
                         </div>
                         
                         <div class="profile-card-content" style="padding-top: <?= $memberGap ?>px;">
-                            <h3 class="profile-name" <?= $textColorStyle ?>><?= htmlspecialchars($member['name']) ?></h3>
+                            <h3 class="profile-name"><?= htmlspecialchars($member['name']) ?></h3>
                             <span class="profile-role" <?= $roleStyle ?>><?= htmlspecialchars($member['role']) ?></span>
                             
-                            <p class="profile-desc" <?= $textColorStyle ?>>
+                            <p class="profile-desc">
                                 <?= htmlspecialchars(!empty($member['bio']) ? $member['bio'] : (!empty($member['quote']) ? $member['quote'] : 'Passionate developer focused on building clean and efficient solutions.')) ?>
                             </p>
                             
@@ -675,13 +676,14 @@ $hasRightColumn = ($eyebrowActive || $titleActive || $descActive || $quoteActive
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
+    const totalOriginal = <?= count($team) ?>;
+    const paginationEl = document.querySelector('.team-swiper .swiper-pagination');
     new Swiper('.team-swiper', {
         effect: 'coverflow',
         grabCursor: true,
         centeredSlides: true,
         slidesPerView: 'auto',
         loop: true,
-        loopedSlides: 6,
         autoplay: {
             delay: 3000,
             disableOnInteraction: false,
@@ -694,10 +696,27 @@ document.addEventListener('DOMContentLoaded', function() {
             slideShadows: false,
         },
         spaceBetween: 50,
-        pagination: {
-            el: '.swiper-pagination',
-            clickable: true,
-        },
+        on: {
+            init: function (s) {
+                if (!paginationEl) return;
+                paginationEl.innerHTML = '';
+                for (let i = 0; i < totalOriginal; i++) {
+                    const dot = document.createElement('span');
+                    dot.className = 'swiper-pagination-bullet' + (i === (s.realIndex % totalOriginal) ? ' swiper-pagination-bullet-active' : '');
+                    dot.style.cursor = 'pointer';
+                    dot.addEventListener('click', () => s.slideToLoop(i));
+                    paginationEl.appendChild(dot);
+                }
+            },
+            slideChange: function (s) {
+                if (!paginationEl) return;
+                const activeIdx = s.realIndex % totalOriginal;
+                const dots = paginationEl.querySelectorAll('.swiper-pagination-bullet');
+                dots.forEach((dot, idx) => {
+                    dot.classList.toggle('swiper-pagination-bullet-active', idx === activeIdx);
+                });
+            }
+        }
     });
 });
 </script>

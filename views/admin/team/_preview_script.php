@@ -79,13 +79,12 @@ function updateTeamCardPreview(overridePhotoSrc = null) {
         idxEl.style.color = palette.accent;
         idxEl.style.borderColor = palette.accent;
     }
-    if (roleEl) roleEl.style.color = palette.accent;
-
-    // Text color theme / custom color
+    // Text color theme / custom color (applies only to Role)
     const textTheme = document.getElementById('cardTextTheme')?.value || 'auto';
     const customTextColor = document.getElementById('cardTextColor')?.value || '#0f172a';
-    if (nameEl) nameEl.style.color = textTheme === 'custom' ? customTextColor : '#0f172a';
-    if (bioEl) bioEl.style.color = textTheme === 'custom' ? customTextColor : '#475569';
+    if (roleEl) roleEl.style.color = textTheme === 'custom' ? customTextColor : palette.accent;
+    if (nameEl) nameEl.style.color = '#0f172a';
+    if (bioEl) bioEl.style.color = '#475569';
 
     if (overridePhotoSrc !== null && img && placeholder) {
         if (overridePhotoSrc) {

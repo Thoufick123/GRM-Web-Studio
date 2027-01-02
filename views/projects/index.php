@@ -4,7 +4,6 @@ use App\Core\App;
 
 <header class="page-header reveal" style="padding: 6.5rem 0 2.5rem;">
     <div class="container">
-        <span class="hero-eyebrow">Our Portfolio</span>
         <h1 class="page-title">Selected Works</h1>
         <p style="font-size: 1.25rem; max-width: 600px; margin: 0 auto;">
             A collection of our best work across various industries.

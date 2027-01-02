@@ -5,15 +5,14 @@ use App\Core\App;
 
 <header class="page-header reveal" style="padding: 6.5rem 0 2.5rem;">
     <div class="container">
-        <span class="hero-eyebrow">Our Expertise</span>
         <h1 class="page-title">Services</h1>
-        <p style="font-size: 1.25rem; max-width: 600px; margin: 0 auto;">
+        <p style="font-size: 1.25rem; margin: 0 auto;">
             Comprehensive digital solutions tailored to elevate your business.
         </p>
     </div>
 </header>
 
-<section class="section pt-0 modern-services-section" style="background: transparent; padding: 2rem 0 4rem;">
+<section class="section modern-services-section" style="background: transparent; padding: 3.5rem 0 4rem;">
     <div class="container">
         <?php if (empty($services)): ?>
             <div style="text-align: center; padding: 4rem 0;">

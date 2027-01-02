@@ -455,7 +455,7 @@ textarea.form-control {
 /* Swiper Slider Styles */
 .team-swiper {
   width: 100%;
-  max-width: 1050px; /* Exactly fits 3 slides (350px * 3), hiding duplicates */
+  max-width: 100%;
   margin: 0 auto;
   overflow: hidden; /* Hide overflowing blurred slides slightly */
 }
